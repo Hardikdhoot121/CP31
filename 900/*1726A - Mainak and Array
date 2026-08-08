@@ -1,0 +1,24 @@
+1726A - Mainak and Array
+// EASY ONE BASED ON THE CASES 
+// Intuition + Approach:
+After one cyclic rotation, only a few pairs can become (last, first). So check all possible differences: a[i]-a[0], a[n-1]-a[i], and adjacent a[i]-a[i+1], and take the maximum.
+
+// CODE 
+
+#include<bits/stdc++.h>
+using namespace std;
+int main(){
+    int t;
+    cin>>t;
+    while(t--){
+        int n;
+        cin>>n;
+        vector<int>nums(n);
+        for(int i=0;i<n;i++) cin>>nums[i];
+        int maxi=nums[n-1]-nums[0];
+        for(int i=1;i<n;i++) maxi=max(maxi,nums[i]-nums[0]);
+        for(int i=0;i<n-1;i++) maxi=max(maxi,nums[n-1]-nums[i]);
+        for(int i=0;i<n-1;i++) maxi=max(maxi,nums[i]-nums[i+1]);
+        cout<<maxi<<'\n';
+    }
+}
