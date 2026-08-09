@@ -1,0 +1,275 @@
+// *B. ALWAYS CHANGING
+
+// CODE ... THE SECOND APPROACH IS VERY VERY LONG AND NEEDS HIGH THINGKING 
+// APPROACH 1. {SMART APPROCH: COUNT FORCED DELETIONS DIRECTLY} ... came from an observation that -1 is only returned when the differecne is comming out to be more than 2 , for less then and equal to 2 we have observed a pattern .. that we have used here 
+
+// APPROACH:
+// Instead of explicitly trying 101010... and 010101..., observe that
+// every consecutive duplicate forces one deletion.
+//
+// Example:
+//     011110
+//       1111
+//
+// From a block of four 1s, only one 1 can remain in an alternating
+// string, so 3 ones are forced to be deleted.
+//
+// Therefore, while scanning the string:
+// - If s[i] == s[i-1], s[i] is a forced deletion.
+// - Count these forced deletions separately as del0 and del1.
+//
+// After removing all forced duplicates, the remaining string is
+// automatically alternating.
+//
+// Now the deleted characters themselves must strictly alternate:
+//     abs(del0 - del1) <= 1
+//
+// If del0 == del1:
+//     All forced deletions are already balanced.
+//
+// If del0 != del1:
+//     The smaller count must be increased until it becomes
+//     max(del0, del1) - 1.
+//
+// Hence:
+//
+//     answer = 2 * max(del0, del1) - (del0 != del1)
+//
+// INTUITION:
+// The key observation is:
+//
+//     Consecutive duplicates -> forced deletions
+//
+// Once we know the number of forced deleted 0s and 1s, we don't need
+// to explicitly construct either 101010... or 010101... anymore.
+// We only need to balance the deleted characters so that their counts
+// differ by at most 1.
+//
+// ============================================================
+
+// CODE 
+
+#include<bits/stdc++.h>
+using namespace std;
+int t,n;
+string s;
+int main(){
+	cin>>t;
+	while(t--){
+		int cnt0=0,cnt1=0,del0=0,del1=0;
+		cin>>n>>s;
+		for(int i=0;i<n;i++)
+			s[i]=='0'?cnt0++:cnt1++;
+		if(abs(cnt0-cnt1)>2){
+			cout<<"-1\n";
+			continue;
+		}
+		for(int i=1;i<n;i++)
+			if(s[i]==s[i-1])
+				s[i]=='0'?del0++:del1++;
+		cout<<max(del0,del1)*2-(del0!=del1)<<endl;
+	}
+	return 0;
+}
+
+
+
+// APPROACH 2. {this approach is like we can figure out this pattern easlity by breakign them as 101010 and 010101 but later part is difficult => TRY BOTH ALTERNATING PATTERNS }
+
+// APPROACH:
+// We consider both possible forms of the final alternating string:
+// 1. 101010...
+// 2. 010101...
+//
+// For each case:
+// - Greedily keep characters matching the required pattern.
+// - Count the remaining characters as deleted 0s and deleted 1s.
+// - Deleted characters must also strictly alternate, so:
+//       abs(deleted0 - deleted1) <= 1
+// - If this condition is not satisfied, remove additional characters
+//   from the start/end of the kept alternating string.
+// - Removing from an edge keeps the remaining string alternating.
+// - Take the minimum answer from both cases.
+//
+// INTUITION:
+// There are two constraints:
+// 1. The remaining string must be alternating.
+// 2. The deleted characters must also be able to form an alternating
+//    deletion sequence.
+//
+// First maximize the length of the remaining alternating string,
+// which gives the minimum forced deletions. If the deleted 0s and 1s
+// are unbalanced, sacrifice a few characters from the edges of the
+// kept string until the deletion counts differ by at most 1.
+//
+// ============================================================
+
+// CODE: 
+
+#include <bits/stdc++.h>
+using namespace std;
+
+int main(){
+    int t;
+    cin>>t;
+
+    while(t--){
+        int n;
+        cin>>n;
+
+        string a;
+        cin>>a;
+
+        int ans = INT_MAX;
+
+        // WE ARE USING THE EDGE CASES TO REMVOVE 0 FROM START/END AND 1 FROM START/END ...
+        // WE TAKE ADDITIONAL 1 WHEN THE DIFFERENCE of O AND 1 ARE NOT SATISFIED BY CONDITION IN 101010.. KIND OF STRING
+        // SIMILARLY IN 01010101 ,KIND OF STRING WE TAKE ADDITIONAL 0 FROM STARTIGN AND ENDIGN WHEN CONDITION IS NOT SATISFIED.
+
+        // ============================================================
+        // lets first check for the case of 10101010
+        // ============================================================
+
+        int z1=0; // zeroes for case 1
+        int o1=0; // ones for case 2
+        int d=-1; // it si movement pointer
+
+        string keep1;
+
+        char need='1';
+
+        for(int i=0;i<n;i++){
+
+            if(a[i]==need){
+                // keep this character and change the to next alternating char
+                keep1 += a[i];
+
+                need=(need=='1'?'0':'1');
+            }   
+            else{
+                // delete this character 
+                if(a[i]=='0')z1++;
+                else o1++;
+            }
+        }
+
+        // now checking 
+        if(abs(z1-o1)<=1){
+            ans=min(ans,z1+o1);
+        }
+        else {
+
+            // If deleted 0s are more, we need additional 1.
+            // If deleted 1s are more, we need additional 0.
+            int l=0;
+            int r=keep1.size()-1;
+
+            while(abs(z1-o1)>1 && l<=r){
+
+                if(z1>o1){
+                    // Need additional 1
+                    if(keep1[l]=='1'){
+                        o1++;
+                        l++;
+                    }
+                    else{
+                        o1++;
+                        r--;
+                    }
+                }
+                else{
+                    // Need additional 0
+                    if(keep1[l]=='0'){
+                        z1++;
+                        l++;
+                    }
+                    else{
+                        z1++;
+                        r--;
+                    }
+                }
+            }
+
+            if(abs(z1-o1)<=1){
+                ans=min(ans,z1+o1);
+            }
+        }
+
+
+        // ============================================================
+        // doing same for the case of 0101010 starting with 0
+        // ============================================================
+
+        int z2=0;
+        int o2=0;
+
+        string keep2;
+
+        need='0';
+
+        for(int i=0;i<n;i++){
+
+            if(a[i]==need){
+
+                keep2 += a[i];
+
+                need=(need=='1'?'0':'1');
+            }
+            else{
+
+                if(a[i]=='0')z2++;
+                else o2++;
+            }
+        }
+
+        // now checking
+        if(abs(z2-o2)<=1){
+
+            ans=min(ans,z2+o2);
+        }
+        else{
+
+            int l=0;
+            int r=keep2.size()-1;
+            
+// After finding the longest alternating subsequence, it checks whether the characters we deleted themselves can alternate. If not, it removes additional characters from the kept alternating sequence until the deleted 0/1 counts differ by at most 1.
+            while(abs(z2-o2)>1 && l<=r){
+
+                if(z2>o2){
+                    // Need additional 1
+                    if(keep2[l]=='1'){
+                        o2++;
+                        l++;
+                    }
+                    else{
+                        o2++;
+                        r--;
+                    }
+                }
+                else{
+                    // Need additional 0
+                    if(keep2[l]=='0'){
+                        z2++;
+                        l++;
+                    }
+                    else{
+                        z2++;
+                        r--;
+                    }
+                }
+            }
+
+            if(abs(z2-o2)<=1){
+                ans=min(ans,z2+o2);
+            }
+        }
+
+
+        if(ans==INT_MAX)
+            cout<<-1<<endl;
+        else
+            cout<<ans<<endl;
+    }
+
+    return 0;
+}
