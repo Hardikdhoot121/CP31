@@ -1,0 +1,31 @@
+1913B - Swap and Delete
+// APPROACH -> IN THIS QUESTION YOU JUST NEED TO COUNT FOR THE NUMBER OF 0'S AND NUMBER OF 1'S ONLY ... 
+// READ THE QUESTIONS CAREFULLY we are not req. to change s -> changes are to be made only in the t;
+
+// CODE 
+
+#include <bits/stdc++.h>
+using namespace std;
+int main()
+{
+    int t;
+    cin>>t;
+    while(t--){
+        string s;
+        cin>>s;
+        int c0=0;
+        int c1=0;
+        int size_of_t=0;
+        for(int i=0;i<s.size();i++){
+            if(s[i]=='0'){c0++;}
+            else{c1++;}
+        }
+        for(int i=0;i<s.size();i++){
+            if(s[i]=='0' && c1>0){size_of_t++;c1--;}
+            else if(s[i]=='1' && c0>0){size_of_t++;c0--;}
+            else{break;}
+        }
+        cout<<s.size()-size_of_t<<endl;
+    }
+    return 0;
+}
