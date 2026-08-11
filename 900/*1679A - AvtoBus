@@ -1,0 +1,29 @@
+// 1679A - AvtoBus
+// easy 
+// This Question is based on the floor and ceil template 
+// ceil=n+(6-1)/6; ... ceil based 
+// floor=n/4 only ... jyada bhi hua toh by default floor he hota hai yeh 
+
+// CODE 
+#include <bits/stdc++.h>
+using ll=long long;
+using namespace std;
+int main()
+{
+    int t;
+    cin>>t;
+    while(t--){
+        ll n;
+        cin>>n;
+        ll mini=0;
+        ll maxi=0;
+        if(n%2==1 || n<4){cout<<-1<<endl;continue;}
+        else{
+            mini=(n+5)/6;// ceil operation
+            maxi=n/4;// floor operation 
+        }
+        cout<<mini<<" "<<maxi<<endl;
+    }
+
+    return 0;
+}
