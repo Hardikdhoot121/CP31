@@ -30,7 +30,6 @@ int main()
         cin >> n >> k;
         int res = k;
         int count_even = 0;
-        int count_odd = 0;
 
         for(int i = 0; i < n; i++){
             int x;
@@ -43,15 +42,14 @@ int main()
             }
             // for 4 only
             else{
-                res = min(res, k - x % k);
+                if(x % 4 == 0) res = 0;
+                else res = min(res, 4 - x % 4);
             }
 
             if(x % 2 == 0) count_even++;
-            else count_odd++;
         }
 
-        // 4 ke case mai answer 0,1,2 mai se hi ho sakta hai
-        // because two even numbers ka product 4 se divisible hota hai
+        // 4 ke case mai do even numbers bhi enough hain
         if(k == 4){
             res = min(res, max(0, 2 - count_even));
         }
