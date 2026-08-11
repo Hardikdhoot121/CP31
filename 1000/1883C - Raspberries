@@ -1,0 +1,62 @@
+// MISTAKE: earlier we thought simply to find % of each number and compares res=min(res,k-x%k) 
+// but this is only valid for n=2,3,5 not for 4 because agar array mai 6,1,5 aa raha toh apna answer toh 2 he aa jayega na ...
+// ACTUALLY ANSWER IS 1 BECAUSE OF THE MULT OF 2 FROM 6 AND 1+1... WHICH REQUIRES ONLY 1 OPERAITON...
+// SO NEED TO CHECK FOR 4 EXPLICITELY ... 
+
+
+// CONCEPT: 
+// IF PRODUCT OF EACH NUMBER IS ASKED WITH DIVISIBILITY THEN YOU CAN CHECK FOR INDIVIDEUAL NUMBER ONLY IN THE CASE WHEN DIVISIBILITY FROM PRIME NUMBER IS GIVEN ... 
+// BECAUSE -> prime number can not be broken as 4-> 2^2
+it remains fix 
+// 2->2
+// 3->3
+// 4->2^2 {yeh 2 toh baki dusrai number sai bhi aa sakta hai na broo.}
+// 5->5
+// 6->2*3
+
+// IMPORTANT-> I AM DOING ALL THIS BECAUSE -> PRODUCT OF ENTIRE INPUT ARRAY BOLA HAI AGAR INDIVIDUAL BOLTA TOH BAAT HE KYA THI FIR 
+// WHAT CHANGES NEXT? 
+// just count for odd occurances and even occurances ... us kai basis pai multiple of 4 pr cases banao that's ittt..
+
+#include <bits/stdc++.h>
+using namespace std;
+
+int main()
+{
+    int t;
+    cin >> t;
+    while(t--){
+        int n,k;
+        cin >> n >> k;
+        int res = k;
+        int count_even = 0;
+        int count_odd = 0;
+
+        for(int i = 0; i < n; i++){
+            int x;
+            cin >> x;
+
+            // for 2,3,5
+            if(k != 4){
+                res = min(res, k - x % k);
+                if(x % k == 0) res = 0;
+            }
+            // for 4 only
+            else{
+                res = min(res, k - x % k);
+            }
+
+            if(x % 2 == 0) count_even++;
+            else count_odd++;
+        }
+
+        // 4 ke case mai answer 0,1,2 mai se hi ho sakta hai
+        // because two even numbers ka product 4 se divisible hota hai
+        if(k == 4){
+            res = min(res, max(0, 2 - count_even));
+        }
+
+        cout << res << endl;
+    }
+    return 0;
+}
