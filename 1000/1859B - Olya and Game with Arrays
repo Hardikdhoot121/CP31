@@ -1,0 +1,62 @@
+1859B - Olya and Game with Arrays
+// EASY QUESTION JUST REQUIRE SOME OBSERVATION 
+// INTUITOIN FOR THIS QUESIOTNS IS CLEAR SINCE WE NEED TO REMOVE ONE ELEMENT ... OBV WE ARE GOING TO REMOVE THE SMALL IN THE CURRENT ARRAY 
+// AND PUSH IT INTO ANOTHER ARRAY ... SO FROM THIS IT IS CLEAR THAT FIRST AND 2ND POS ARE THE ONLY AFFECTED ONE IN THE ENTIRE PROCESS 
+// SO WHAT IF I FOUND THE 2ND POS OF EACH IN THE SORTED ARRAY AND THEN US KI SAI FIRST POSITION MIN_SECOND POS WALI ARRAY MAI DAAL DU 
+
+// Mistake => I was making vector<pair<int,int>> to store both 2nd smalleast and smalleast positions ... 
+// that approch si also fine but taking extra space ... 
+
+// OPTIMIZED THE APPROACH 
+// instead of this i will maintail variables only ...second_sum + global_min - min_second
+
+#include <bits/stdc++.h>
+using namespace std;
+
+using ll = long long;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    int t;
+    cin >> t;
+
+    while (t--) {
+        int n;
+        cin >> n;
+
+        ll sumSecond = 0;
+        ll globalMin = LLONG_MAX;
+        ll minSecond = LLONG_MAX;
+
+        for (int i = 0; i < n; i++) {
+            int m;
+            cin >> m;
+
+            ll mn = LLONG_MAX;
+            ll second = LLONG_MAX;
+
+            for (int j = 0; j < m; j++) {
+                ll val;
+                cin >> val;
+
+                if (val < mn) {
+                    second = mn;
+                    mn = val;
+                }
+                else if (val < second) {
+                    second = val;
+                }
+            }
+
+            globalMin = min(globalMin, mn);
+            sumSecond += second;
+            minSecond = min(minSecond, second);
+        }
+
+        cout << sumSecond - minSecond + globalMin << '\n';
+    }
+
+    return 0;
+}
