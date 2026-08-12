@@ -1,0 +1,93 @@
+1849B - Monsters
+// EASY 
+// easy intially i though of using pq to store max monster position ... this works correctly ...
+// I WAS FACING ERROR BECAUSE I WAS NOT HANDELING THE VAULES WHEN INPUT%K==0 PROPERLY ... SO WE NEED TO HAVE CHECK OVER THEM AS WELL 
+
+SO THERE ARE TWO APPROACHES.. 
+
+// APPROACH_1: FIRST THOGHT 
+#include <bits/stdc++.h>
+using namespace std;
+
+using ll = long long;
+
+int main() {
+    int t;
+    cin >> t;
+    while (t--) {
+        ll n,k;
+        cin>>n>>k;
+        priority_queue<pair<ll,ll>>pq;
+        for(int i=0;i<n;i++){
+            int x;
+            cin>>x;
+            x=x%k;
+            if(x==0){x=k;}
+            pq.push({x,n-(i+1)});
+        }
+        // now print the result because it will be at the top of the pq to bottom 
+    int x=pq.size();
+    for(int i=0;i<x;i++){
+        int val=pq.top().second;
+        cout<<n-val<<" ";
+        pq.pop();
+    }
+    }
+    return 0;
+
+}
+// APPROACH_2 : ALMOST THE SAME 
+
+1. Simpler implementation: sort directly gives the required order, while PQ needs push → top → pop and extra heap logic.
+2. Lower constant overhead: sort + vector is generally faster and more cache-friendly than maintaining a heap.
+// nothing great , since asymptotic time complexicity will remain almost same .
+
+// CODE 
+
+#include <bits/stdc++.h>
+using namespace std;
+
+using ll = long long;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    int t;
+    cin >> t;
+
+    while (t--) {
+        int n;
+        ll k;
+        cin >> n >> k;
+
+        vector<pair<ll, int>> v;
+
+        for (int i = 0; i < n; i++) {
+            ll x;
+            cin >> x;
+
+            x %= k;
+
+            if (x == 0)
+                x = k;
+
+            v.push_back({x, i + 1});
+        }
+
+        sort(v.begin(), v.end(), [](auto &a, auto &b) {
+            if (a.first != b.first)
+                return a.first > b.first; // larger remainder first
+
+            return a.second < b.second;   // smaller index first
+        });
+
+        for (auto [rem, index] : v) {
+            cout << index << " ";
+        }
+
+        cout << '\n';
+    }
+
+    return 0;
+}
