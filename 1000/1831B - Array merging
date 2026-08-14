@@ -1,0 +1,69 @@
+1831B - Array merging
+// easy 
+// basic question based upon value storing and checking which could be done using maps or array as well 
+// then compare , that's it 
+
+#include <bits/stdc++.h>
+using namespace std;
+
+
+int main()
+{
+    int t;
+    cin>>t;
+    while(t--){
+        int n;
+        cin>>n;
+        vector<int>a(n);
+        vector<int>b(n);
+        for(int i=0;i<n;i++){
+            cin>>a[i];
+        }
+        for(int i=0;i<n;i++){
+            cin>>b[i];
+        }
+
+        map<int,int>mp;
+        map<int,int>mp2;                         // CHANGE
+
+        int counter=1;
+        for(int i=1;i<n;i++){
+            if(a[i]==a[i-1]){
+                counter++;
+            }
+            else{
+                mp[a[i-1]]=max(mp[a[i-1]],counter);
+                counter=1;
+            }
+        }
+        mp[a[n-1]]=max(mp[a[n-1]],counter);
+
+
+        // now comparing it with the b counter
+
+        int nc=1;
+        for(int i=1;i<n;i++){
+            if(b[i]==b[i-1]){
+                nc++;
+            }
+            else{
+                mp2[b[i-1]]=max(mp2[b[i-1]],nc);  // CHANGE
+                nc=1;
+            }
+        }
+
+        mp2[b[n-1]]=max(mp2[b[n-1]],nc);          // CHANGE
+
+
+        int res=0;
+
+        for(int i=1;i<=2*n;i++){                  // CHANGE
+            if(mp[i]+mp2[i]>res){                 // CHANGE
+                res=mp[i]+mp2[i];                // CHANGE
+            }
+        }
+
+        cout<<res<<endl;
+    }
+    return 0;
+}
