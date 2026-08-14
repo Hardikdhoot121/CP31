@@ -1,0 +1,40 @@
+1791D - Distinct Split
+// easy 
+// since at a particular element i need to keep the track on both previous elemnets and the next elements .. so its better to use pref and suff array 
+
+#include <bits/stdc++.h>
+using namespace std;
+int main()
+{
+    int t;
+    cin>>t;
+    while(t--){
+        int n;
+        cin>>n;
+        string val;
+        cin>>val;
+        vector<int>pref(n,1);
+        vector<int>suff(n,1);
+        unordered_set<char>st;
+        st.insert(val[0]);
+        // initialze prefix 
+        for(int i=1;i<n;i++){
+            if(st.find(val[i])==st.end()){pref[i]=pref[i-1]+1;st.insert(val[i]);}
+            else{pref[i]=pref[i-1];}
+        }
+        st.clear();
+        
+        // writing suffix
+        st.insert(val[n-1]);
+        for(int i=n-2;i>=0;i--){
+            if(st.find(val[i])==st.end()){suff[i]=suff[i+1]+1;st.insert(val[i]);}
+            else{suff[i]=suff[i+1];}
+        }
+        int res=0;
+        for(int i=1;i<n;i++){
+            res=max(res,pref[i-1]+suff[i]);
+        }        
+        cout<<res<<endl;
+    }
+    return 0;
+}
