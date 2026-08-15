@@ -1,0 +1,43 @@
+1744C - Traffic Light
+*GOOD
+// initially i was doing forward traversal but its wrong ... we can't do it beacause -> but forward traversal takes TC of n^2 because for every c I need to find for 'g' separately ... so instead backward traversal he kar lo us 'g' sai lekar jab tak tak last c ki occurance na mile . 
+
+// Approach
+The traffic light is cyclic, so duplicate the string: s += s.
+For every occurrence of c, we need the distance to the next g.
+Instead of searching forward from every c (O(n²)), traverse the doubled string right to left.
+Maintain lastGreen = index of the nearest g seen so far.
+When s[i] == c, calculate lastGreen - i and maximize the answer.
+Process only the first n positions; the second copy is used only to handle circularity.
+#include <bits/stdc++.h>
+using namespace std;
+
+// Intuition
+Need the next g on the right → traverse from right to left, so that g is already known when we reach c.
+
+// CODE 
+int main(){
+    long long t;
+    cin>>t;
+    while(t--){
+        long long n;
+        cin>>n;
+        char color;
+        cin>>color;
+        string s;
+        cin>>s;
+        s+=s;
+        n*=2;
+        long long last_green_index=-1;
+        long long max_seconds=INT_MIN;
+        for(int i=n-1;i>=0;i--){
+            if(s[i]=='g') last_green_index=i;
+            if(s[i]==color){
+                long long difference=last_green_index-i;
+                max_seconds=max(max_seconds,difference);
+            }
+        }
+        cout<<max_seconds<<endl;
+    }
+    return 0;
+}
