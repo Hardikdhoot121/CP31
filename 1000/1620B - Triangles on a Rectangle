@@ -1,0 +1,66 @@
+1620B - Triangles on a Rectangle
+
+// EASY PROBLEM => but the problem statement was GOAT ... HERE WE NEED TO FIND DOUBLE OF THE MAX AREA OF TRANGLE ... SIMPLY DO L*B
+// dry it carefully then only you can get it 
+
+#include <bits/stdc++.h>
+using namespace std;
+using ll=long long;
+int main()
+{
+   int t;
+   cin>>t;
+   while(t--){
+       ll w,h;
+       cin>>w>>h;
+       // will take 4 lines 
+       ll v1;
+       cin>>v1;
+       ll res=0;
+       ll max1=INT_MIN;
+       ll min1=INT_MAX;
+       // starting row
+        for(int i=0;i<v1;i++){
+            ll x;
+            cin>>x;
+            max1=max(max1,x);
+            min1=min(min1,x);
+        }
+        res=max(res,h*(max1-min1));
+        ll v2;
+        cin>>v2;
+       ll max2=INT_MIN;
+       ll min2=INT_MAX;
+        for(int i=0;i<v2;i++){
+            ll x;
+            cin>>x;
+            max2=max(max2,x);
+            min2=min(min2,x);
+        }
+        res=max(res,h*(max2-min2));
+        int v3;
+        cin>>v3;
+       ll max3=INT_MIN;
+       ll min3=INT_MAX;
+        for(int i=0;i<v3;i++){
+            ll x;
+            cin>>x;
+            max3=max(max3,x);
+            min3=min(min3,x);
+        }
+        res=max(res,w*(max3-min3));
+        int v4;
+        cin>>v4;
+       ll max4=INT_MIN;
+       ll min4=INT_MAX;
+        for(int i=0;i<v4;i++){
+            ll x;
+            cin>>x;
+            max4=max(max4,x);
+            min4=min(min4,x);
+        }
+        res=max(res,w*(max4-min4));
+       cout<<res<<endl;
+   }
+    return 0;
+}
