@@ -1,0 +1,25 @@
+1725B - Basketball Together
+//easy 
+// BASED ON COUNTING ... so read quesion carefully Just need to sort and check for max elements for a given parts 
+
+#include <bits/stdc++.h>
+using namespace std;
+using ll=long long;
+
+int main(){
+    int n,d;
+    cin>>n>>d;
+    vector<int>v(n);
+    for(int i=0;i<n;i++) cin>>v[i];
+    sort(v.begin(),v.end());
+    int i=0,j=n-1,ans=0;
+    while(i<=j){
+        int need=d/v[j]+1;
+        if(i+need-1>j) break;
+        ans++;
+        i+=need-1;
+        j--;
+    }
+    cout<<ans<<endl;
+    return 0;
+}
