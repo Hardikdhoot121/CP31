@@ -1,0 +1,49 @@
+1744.D - Divisibility by 2^n
+=> GOOD QUESTION 
+// initially i was thinking ki count of 2^n toh chlo sab individual element ka store ho jayega fir apan additional *i kai liye n , n-1 , n-2 sai lekar sab kai 2^n wale multiples of 2 ka count add kartai chalengai with operation++
+// BUT THERE IS ERROR WITH THIS APPROACH THAT IS AGAR MAAN LO N 14 HUA THEN ADDITIONAL VALUE KUCH AAISE AAYENGI 
+// 14 -> 2
+// 13 -> 0
+// 12 -> 2
+// 11 -> 0
+... BUT HUMKO TOH MINIMUN NUMBER OF OPERATION CHAYE ... SO IT WOULD BE BETTER TO CONSIDER 8 FIRST KU KI WO MERKO COUNT+=3 DEY RAHA HAI WITH ONLY ONE OPERATION ... 
+// so rather than storing every element individually ... i will maintain separate store array waha count of (i+1) store karkai WILL DO THE SORTING IN DECREASING ORDER ... FIR KYA JYADA COUNT AAGE WITH LEAST OPERAOITNS ... 
+
+// CODE 
+#include <bits/stdc++.h>
+using namespace std;
+int getCount(int x){
+    int count=0;
+    while(x%2==0){
+        count++;
+        x/=2;
+    }
+    return count;
+}
+
+int main() {
+    int t;
+    cin >> t;
+    while(t--) {
+        int n;
+        cin>>n;
+        int count=0;
+        vector<int>store;
+        for(int i=0;i<n;i++){
+            int x;
+            cin>>x;
+            count+=getCount(x);
+            store.push_back(getCount(i+1));
+        }
+        sort(store.begin(),store.end(),greater<int>());
+        int operation=0;
+        
+        for(int i=0;i<store.size();i++){
+            if(count>=n){cout<<operation<<endl;break;}
+            count+=store[i];
+            operation++;
+        }       
+        if(count<n){cout<<-1<<endl;}
+    }
+    return 0;
+}
