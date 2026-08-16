@@ -1,0 +1,44 @@
+1715B - Beautiful Array
+easy once just do as per the question asks , BETTER TO APPROACH THROUGH TEST CASES...
+// CODE 
+#include<bits/stdc++.h>
+using namespace std;
+using ll=long long;
+
+int main()
+{
+    int t;
+    cin>>t;
+    while(t--){
+        ll n,k,b,s;
+        cin>>n>>k>>b>>s;
+
+        ll mx=k*b+(n-1)*(k-1);
+
+        if(s<k*b||s>mx){
+            cout<<-1<<endl;
+            continue;
+        }
+
+        vector<ll>arr;
+
+        ll val=min((b+1)*k-1,s);
+        arr.push_back(val);
+
+        ll rem=s-val;
+
+        while(rem>0){
+            ll x=min(k-1,rem);
+            arr.push_back(x);
+            rem-=x;
+        }
+
+        while(arr.size()<n)
+            arr.push_back(0);
+
+        for(int i=0;i<n;i++)
+            cout<<arr[i]<<" ";
+        cout<<endl;
+    }
+    return 0;
+}
