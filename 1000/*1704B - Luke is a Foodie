@@ -1,0 +1,42 @@
+*1704B - Luke is a Foodie
+
+// medium OR GOOD implementaiton based quesion
+// draw the test cases ... and try to fingure out the commong thing , IT's easy to get that we need to calc in the range b/w v[i]-x and v[i]+x 
+// but the main catch is the common element range ... here we need to store every value in the container , lets say in pairs ... 
+// so pairs store initial value .. if overlap max(l1,l2) and min(r1,r2) will be my search range => we need to increament counter whne max(l1,l2) and min(r1,r2) does not overlaps => so l2>r1 therefore we need to update counter
+// so for that non overlap case we will take current segment only l=seg[i].first & r=seg[i].second; THAT's IT
+
+// CODE 
+#include<bits/stdc++.h>
+using namespace std;
+using ll=long long;
+int main(){
+    int t;
+    cin>>t;
+    while(t--){
+        int n,x;
+        cin>>n>>x;
+        vector<int>v(n);
+        for(int i=0;i<n;i++){
+            cin>>v[i];
+        }
+        vector<pair<int,int>>seg;
+        // inserting values into segment for checking for the range query 
+        for(int i=0;i<n;i++){
+            seg.push_back({v[i]-x,v[i]+x});
+        }
+        int l=seg[0].first;
+        int r=seg[0].second;
+        int count=0;
+        for(int i=1;i<n;i++){
+            l=max(l,seg[i].first);
+            r=min(r,seg[i].second);
+            if(r<l){// or more precisely l2.first > r1.second
+                l=seg[i].first;
+                r=seg[i].second;
+                count++;
+            }
+        }
+        cout<<count<<endl;
+    }
+}
