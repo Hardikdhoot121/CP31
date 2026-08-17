@@ -1,0 +1,25 @@
+1155A - Reverse a Substring
+easy 
+// we just need to find for the very first occurance which is breaking out incraesing sequence , just print that idx with desired one ... that's it 
+
+// CODE 
+#include<bits/stdc++.h>
+using namespace std;
+using ll=long long;
+
+int main()
+{  int n;
+cin>>n;
+string s;
+cin>>s;
+bool have=false;
+for(int i=1;i<n;i++){
+    if(s[i-1]-'0'>s[i]-'0'){
+        have=true;
+        cout<<"YES"<<endl;
+        cout<<i<<" "<<i+1;break;
+    }
+}
+if(have==false){cout<<"NO"<<endl;}
+    return 0;
+}
