@@ -1,0 +1,33 @@
+// 1690D - Black and White Stripe
+easy
+// WHEN WE ARE GIVEN WITH THE WINDOWN LENGTH THEN ITS OBVIOUS TO USE SLIDING WINDOW APPROACH
+
+// CODE 
+#include<bits/stdc++.h>
+using namespace std;
+using ll=long long;
+
+int main()
+{   int t;
+    cin>>t;
+    while(t--){
+        int n,k;
+        cin>>n;
+        cin>>k;
+        string v;
+        cin>>v;
+        int count=0;
+        for(int i=0;i<k;i++){
+            if(v[i]=='W'){count++;}
+        }
+        int res=count;
+        for(int i=k;i<n;i++){
+            if(v[i-k]=='W'){count--;}
+            if(v[i]=='W'){count++;}
+            res=min(res,count);
+        }
+        res=min(res,count);
+        cout<<res<<endl;
+    }
+    return 0;
+}
