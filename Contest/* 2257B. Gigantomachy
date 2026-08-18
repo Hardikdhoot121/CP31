@@ -1,0 +1,34 @@
+// 2257B. Gigantomachy
+// easy 
+
+// here we are given with two array inputs ... and second array is in reversed input order ... so we will insert element from back 
+// we are allowed to perform 2 operation , and only one can be done at a time 
+// 1. if your current tower is small than next tower then jump to next {You can't come back after jumping}
+// 2. or throw stone to opponent's tower 
+// so total operations for a will be ((a1−a2)+1)+((a2−a3)+1)+⋯+((an−1−an)+1)=> getting a1+n-1;
+// similar for b and then compare both the number
+#include<bits/stdc++.h>
+using namespace std;
+int main(){
+    int t;
+    cin>>t;
+    while(t--){
+        int n,m;
+        cin>>n>>m;
+        int a1;
+        int b1;
+        for(int i=0;i<n;i++){
+            int x;
+            if(i==0){cin>>x;a1=x;}
+            else{cin>>x;}
+        }
+        for(int i=0;i<m;i++){
+            int x;
+            if(i==0){cin>>x;b1=x;}
+            else{cin>>x;}
+        }
+        if(a1+n>=b1+m){cout<<1<<endl;}
+        else{cout<<2<<endl;}
+    }
+    
+}
