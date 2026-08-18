@@ -1,0 +1,36 @@
+1675B - Make It Increasing
+// easy 
+// FOR SUCH PROBLEM INSTEAD OF OBSERVING ENTIRE ARRAY => JUST TRY TO FIND THE SET POINT ... HERE SEE THE LAST ELEMENT 
+// ALL OTHER VALUE COULD BE DECREASED AND THEY MUST BE SMALLER THEN THE NEXT ONE => SO ULTIMATELY ALL THE VALUES MUST BE SMALLER THEN THE LAST ONE 
+// SO TRAVERSING FROM THE BACK AND PERFORMING THIS OPERATION 
+
+#include <bits/stdc++.h>
+using namespace std;
+int main()
+{   
+    int t;
+    cin>>t;
+    while(t--){
+        int n;
+        cin>>n;
+        vector<int>v(n);
+        for(int i=0;i<n;i++){
+            cin>>v[i];
+        }
+        int operations=0;
+        int check=true;
+        for(int i=n-2;i>=0;i--){
+            while(v[i]>=v[i+1]){
+                operations++;
+                v[i]/=2;
+                if(v[i]==0){break;}
+            }
+            if(v[i]==0 && v[i+1]==0){
+                cout<<-1<<endl;check=false;break;
+            }
+            
+        }
+        if(check)cout<<operations<<endl;
+    }
+
+}
