@@ -1,0 +1,43 @@
+1691B - Shoe Shuffling
+CP31-> EASY ONE => to make sure thant each receives unique pair of shoes rotate the indices by one digit => it will make use of l & r pointer 
+
+// CODE 
+#include <bits/stdc++.h>
+using namespace std;
+int main()
+{   
+    int t;
+    cin>>t;
+    while(t--){
+        int n;
+        cin>>n;
+        map<int,int>mp;
+        for(int i=0;i<n;i++){
+            int x;
+            cin>>x;
+            mp[x]++;
+        }
+        vector<int>res;
+        int l=1;
+        int r=1;
+        bool pos=true;
+        for(auto &x:mp){
+            int val=x.second;
+            if(val==1){pos=false;}
+            for(int i=l+1;i<l+val;i++){
+                res.push_back(i);
+                r++;
+            }
+            res.push_back(l);
+            r++;
+            l=r;
+        }
+        if(pos==false){cout<<-1<<endl;}
+        else{
+    for(int i=0;i<n;i++){
+        cout<<res[i]<<" ";
+    }   
+        }
+    }
+    return 0;
+}
