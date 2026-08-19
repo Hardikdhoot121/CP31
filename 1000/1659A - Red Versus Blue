@@ -1,0 +1,28 @@
+// 1659A - Red Versus Blue
+// THIS question was just similar to beggar coin approach in pnc
+// easy 
+// CODE 
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int t;
+    cin >> t;
+    while (t--) {
+        int n, r, b;
+        cin >> n >> r >> b;
+        string s;
+        int base = r / (b + 1);
+        int extra = r % (b + 1);
+        for (int i = 1; i <= b + 1; i++) {
+            for (int j = 0; j < base; j++) s += 'R';
+            if (extra > 0) {
+                s += 'R';
+                extra--;
+            }
+            if (i != b + 1) s += 'B';
+        }
+        cout << s << endl;
+    }
+    return 0;
+}
