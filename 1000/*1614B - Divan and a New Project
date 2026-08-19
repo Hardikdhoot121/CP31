@@ -1,0 +1,61 @@
+*1614B - Divan and a New Project
+// implementation wise GOOD quesion 
+
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int t;
+    cin >> t;
+    while (t--) {
+        int n;
+        cin >> n;
+        vector<pair<int, int>> v(n);
+        
+        // Store {visits, original_index}
+        for (int i = 0; i < n; i++) {
+            cin >> v[i].first;
+            v[i].second = i;
+        }
+        
+        // Sort by visits in descending order
+        sort(v.begin(), v.end(), greater<pair<int, int>>());
+        
+        // Assign positions
+        vector<int> pos(n + 1);  // pos[0] for headquarters, pos[i+1] for building i
+        pos[0] = 0;  // Headquarters at 0
+        
+        long long res = 0;
+        int left = -1;   // Next position on left side
+        int right = 1;   // Next position on right side
+        int distance = 1; // Current distance from 0
+        
+        for (int i = 0; i < n; i++) {
+            int visits = v[i].first;
+            int idx = v[i].second;
+            
+            // Place on left or right alternately to minimize distance
+            if (i % 2 == 0) {
+                // Place on left side
+                pos[idx + 1] = left;
+                res += 2LL * visits * abs(left);
+                left--;
+            } else {
+                // Place on right side
+                pos[idx + 1] = right;
+                res += 2LL * visits * abs(right);
+                right++;
+            }
+        }
+        
+        // Output result
+        cout << res << endl;
+        
+        // Print positions: x0, x1, x2, ..., xn
+        for (int i = 0; i <= n; i++) {
+            cout << pos[i] << " ";
+        }
+        cout << endl;
+    }
+    return 0;
+}
