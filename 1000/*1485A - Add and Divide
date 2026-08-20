@@ -1,0 +1,57 @@
+1485A - Add and Divide
+easy one 
+
+// Initially, I thought we could keep increasing b and, for every new value of b,
+// repeatedly divide a by b and try all possible values of b.
+// However, this is not feasible because it can lead to too many operations.
+// For example, if b = 1 and a = 1e8, dividing by 1 does not reduce a at all.
+//
+// So, we need to limit the number of times we increase b.
+// Since a <= 1e9, once b >= 2, every division reduces a by at least half.
+// Therefore, the number of division operations is at most about log2(1e9) ~= 30.
+//
+// We can safely try a small fixed number of increments of b (70 here).
+// This is similar to modifying the search space in other problems when we know
+// that values beyond a certain point cannot give a better answer.
+//
+// For every possible number of increments:
+// 1. Increase b accordingly.
+// 2. Repeatedly divide a by the new value of b.
+// 3. Count the total number of operations.
+// 4. Take the minimum.
+//
+// Time Complexity: O(70 * 30) per test case, which is effectively O(1).
+// Space Complexity: O(1).
+
+#include <bits/stdc++.h>
+using namespace std;
+using ll=long long;
+
+int main(){
+    int t;
+    cin>>t;
+    while(t--){
+        ll a,b;
+        cin>>a>>b;
+        int res=100;
+        for(int i=0;i<70;i++){
+            int ops=i;
+            ll dummy_b=b+i;
+            if(b==1){
+                dummy_b++;
+                ops++;
+            }
+            ll dummy_a=a;
+            while(dummy_a>0){
+                dummy_a=dummy_a/dummy_b;
+                ops++;
+                if(ops>70){
+                    res=min(res,ops);
+                    break;
+                }
+            }
+            res=min(res,ops);
+        }
+        cout<<res<<endl;
+    }
+}
