@@ -1,0 +1,55 @@
+1362A - Johnny and Ancient Computer
+// EASY ONE 
+// INITIALLY I THOUGHT OF TRYING /2, /4 AND /8 IN EACH OPERATION,
+// BUT THIS APPROACH IS NOT NEEDED. EACH OPERATION CAN REMOVE AT MOST
+// 3 FACTORS OF 2, SO FIRST I COUNT HOW MANY TIMES THE NUMBER CAN BE
+// DIVIDED BY 2. IF AFTER REMOVING ALL FACTORS OF 2 THE REMAINING
+// NUMBER IS NOT 1, THEN THE TRANSFORMATION IS IMPOSSIBLE.
+// OTHERWISE, IF THERE ARE `operations` FACTORS OF 2, THE MINIMUM
+// NUMBER OF OPERATIONS IS CEIL(operations / 3), WHICH CAN BE WRITTEN AS
+// (operations + 2) / 3 USING INTEGER DIVISION.
+
+// CODE 
+#include <bits/stdc++.h>
+using namespace std;
+using ll = long long;
+
+int main(){
+    int t;
+    cin >> t;
+
+    while(t--){
+        ll a,b;
+        cin >> a >> b;
+
+        if(a == b){
+            cout << 0 << endl;
+            continue;
+        }
+
+        ll large = max(a,b);
+        ll small = min(a,b);
+
+        if(large % small != 0){
+            cout << -1 << endl;
+            continue;
+        }
+
+        ll ratio = large / small;
+        int power = 0;
+
+        while(ratio % 2 == 0){
+            ratio /= 2;
+            power++;
+        }
+
+        if(ratio != 1){
+            cout << -1 << endl;
+        }
+        else{
+            cout << (power + 2) / 3 << endl;
+        }
+    }
+
+    return 0;
+}
