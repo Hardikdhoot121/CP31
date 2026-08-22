@@ -1,0 +1,59 @@
+// 1506C - Double-ended Strings
+// medium implementation-based problem => in search for most optimal I got messed up 
+
+// Mistake I was making:
+// I was trying to find the longest common substring by fixing the
+// starting position of 'a' and only resetting/scanning 'b'.
+// But after a mismatch, the starting position of BOTH strings can change.
+//
+// So, instead of trying to handle complicated reset logic, simply
+// try every possible starting position in both strings.
+//
+// For every (i, j), compare:
+// a[i], a[i+1], a[i+2]...
+// with
+// b[j], b[j+1], b[j+2]...
+//
+// The maximum matching length is the longest common substring.
+//
+// Since |a|, |b| <= 20, O(n^3) is easily fast enough.
+//
+// Answer:
+// |a| + |b| - 2 * common
+//
+// Because we only need to keep the longest common substring and
+// delete everything else from both ends.
+
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int t;
+    cin >> t;
+
+    while (t--) {
+        string a, b;
+        cin >> a >> b;
+
+        int common = 0;
+
+        for (int i = 0; i < a.size(); i++) {
+            for (int j = 0; j < b.size(); j++) {
+
+                int x = 0;
+
+                while (i + x < a.size() &&
+                       j + x < b.size() &&
+                       a[i + x] == b[j + x]) {
+                    x++;
+                }
+
+                common = max(common, x);
+            }
+        }
+
+        cout << a.size() + b.size() - 2 * common << '\n';
+    }
+
+    return 0;
+}
