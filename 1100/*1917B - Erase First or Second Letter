@@ -1,0 +1,103 @@
+// 1917B - Erase First or Second Letter
+// good one from the optimization point of view 
+
+// initially thought fo the dfs based dp approach , but obv it would now going to work with such a high constrains ... so even we are using dp only bcz of check of st.count
+// so its tc => O(n^2)  bcz in worst case every number could be distinct ... abcde toh sare number kai corresponding pair karnai padengai n(n+1)/2; 
+// NEED TO OPTIMIZE THIS SOLUTION 
+// APPROACH 2-> OPTIMIZED => 
+
+// #include <bits/stdc++.h>
+// using namespace std;
+
+// set<string> vis;
+
+// void dfs(string s) {
+//     // Empty string is not counted
+//     if (s.empty())
+//         return;
+
+//     // Already generated this string
+//     if (vis.count(s))
+//         return;
+
+//     // Count this string
+//     vis.insert(s);
+
+//     // Remove first character
+//     dfs(s.substr(1));
+
+//     // Remove second character
+//     if (s.size() >= 2) {
+//         string t = s[0] + s.substr(2);
+//         dfs(t);
+//     }
+// }
+
+// int main() {
+//     int T;
+//     cin >> T;
+
+//     while (T--) {
+//         int n;
+//         string s;
+
+//         cin >> n >> s;
+
+//         vis.clear();
+
+//         dfs(s);
+
+//         cout << vis.size() << '\n';
+//     }
+
+//     return 0;
+// }
+
+
+
+// OPTIMIZED APPROACH 
+// Key Observation:
+// We can assume that all "remove first character" operations happen before
+// all "remove second character" operations.
+//
+// For every position i, the number of distinct strings contributed is equal
+// to the number of distinct characters present in the prefix s[0...i].
+//
+// Therefore:
+// ans = sum of (number of distinct characters in prefix s[0...i])
+//
+// We maintain a boolean array 'seen' to track distinct characters.
+// Whenever a new character is found, increase 'distinct'.
+// Add 'distinct' to the answer for every position.
+//
+// Example: s = "ababa"
+// Prefix distinct counts = 1, 2, 2, 2, 2
+// Answer = 1 + 2 + 2 + 2 + 2 = 9
+//
+// Time Complexity: O(n)
+// Space Complexity: O(26) = O(1)
+
+
+#include<bits/stdc++.h>
+using namespace std;
+int main(){
+    int T;
+    cin>>T;
+    while(T--){
+        int n;
+        string s;
+        cin>>n>>s;
+        bool seen[26]={};
+        long long ans=0;
+        int distinct=0;
+        for(char c:s){
+            if(!seen[c-'a']){
+                seen[c-'a']=1;
+                distinct++;
+            }
+            ans+=distinct;
+        }
+        cout<<ans<<'\n';
+    }
+}
+
