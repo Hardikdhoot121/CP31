@@ -1,0 +1,52 @@
+1438B - Valerii Against Everyone
+easy question just need to check for the duplicates ... 
+
+
+#include <bits/stdc++.h>
+
+using namespace std;
+
+using ll=long long;
+
+int main() {
+
+	int t;
+
+	cin>>t;
+
+	while(t--){
+
+    ll n;
+
+    cin>>n;
+
+    set<ll>st;
+
+    bool check=true;
+
+    for(ll i=0;i<n;i++){
+
+      ll x;
+
+      cin>>x;
+
+      if(st.count(x)){check=false;}
+
+      st.insert(x);
+
+    }
+
+    if(!check){cout<<"YES"<<endl;}
+
+    else{cout<<"NO"<<endl;}
+
+     
+
+	}
+
+	return 0;
+
+
+
+}
+
