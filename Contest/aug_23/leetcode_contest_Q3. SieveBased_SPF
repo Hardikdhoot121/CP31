@@ -1,0 +1,75 @@
+//https://leetcode.com/problems/longest-subarray-with-at-most-k-distinct-prime-factors/
+// MEDIUM , REQIURES THE CONCEPT OF SIEVE , SPF AND MATH LITTLE BIT. 
+
+
+// for the given problem agar normally sab ka prime chekc karne jae toh O(n)*nlogn would be the TC which would be extremely high as per the constrain ... instead we will make use of spf to calculate the prime effiniently ... 
+
+// STEPS TO FORMULATE 
+// Pehle f_prime naam ka SPF sieve banayenge, jisme har number ka smallest prime factor store hoga.
+// Har nums[i] ke distinct prime factors nikalenge using f_prime aur factors[i] mein store karenge.
+// Ab sliding window lagayenge, kyunki longest contiguous subarray find karna hai.
+// Right pointer ka element add karte time uske saare prime factors ko frequency map mein add karenge.
+// Agar freq.size() > k ho gaya, matlab distinct prime factors k se zyada hain, toh left se window shrink karenge.
+// Left element ke prime factors ki frequency decrease karenge; frequency 0 hone par map se erase kar denge.
+
+
+// THE OVER ALL TC WILL BE O(MloglogM+NlogM) first one for spf and second one fro the distinct prime so far
+using ll=long long;
+class Solution {  
+public:
+
+    void calc(vector<int>&f_prime,int idx){
+        // this to be calc using sieve algo 
+        for(int i=2;i<idx;i++){
+            // agar prime he ho gya 
+            if(f_prime[i]==0){
+                f_prime[i]=i;
+            }
+            for(ll j=1LL*i*i;j<idx;j+=i){
+                if(f_prime[j]==0){
+                    f_prime[j]=i;
+                }
+            }
+        }
+    }
+    int longestSubarray(vector<int>& nums, int k) {
+       int n=nums.size();
+       int maxi=*max_element(nums.begin(),nums.end());
+        vector<int>f_prime(maxi+1,0);
+        calc(f_prime,maxi+1); // tc of n log log n ;
+
+        // calculating the factors now 
+        vector<vector<int>>fac;
+        for(int i=0;i<n;i++){
+            vector<int>temp;
+            int val=nums[i];
+            while(val>1){
+                int prime=f_prime[val];// yaha aayega use of that spf that we have made 
+                temp.push_back(prime);
+                while(val%prime==0){
+                    val/=prime;
+                }
+            }
+            fac.push_back(temp);
+        }
+        // now we need to perform sliding window approach and erase if freq tends to 0 . 
+        unordered_map<int,int>seen;
+        int l=0;
+        int ans=0;
+        for(int r=0;r<n;r++){
+            for(auto prime:fac[r]){
+                seen[prime]++;
+            }
+            while(seen.size()>k){
+                for(auto prime:fac[l]){
+                    seen[prime]--;
+                    if(seen[prime]==0){seen.erase(prime);}
+                }
+                l++;
+            }
+            ans=max(ans,r-l+1);
+        }
+
+        return ans;
+    }
+};
