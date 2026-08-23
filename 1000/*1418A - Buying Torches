@@ -1,0 +1,29 @@
+	1418A - Buying Torches
+// easy , just need to dry run over test cases and see the pattern bw them 
+// good math based quesions => 1 was going in the right direction but then forgot to do x-1 instead i was doing x division but also need to consider the extra stick used initially
+
+// CODE 
+#include <bits/stdc++.h>
+using namespace std;
+using ll=long long;
+ll ceil(ll a,ll b){
+    return (a + b - 1) / b;
+}
+int main() {
+	int t;
+	cin>>t;
+	while(t--){
+	    ll x,y,k;
+	    cin>>x>>y>>k;
+	    ll needed_sticks=k*y+(k-1);
+	    ll sticks_gained_per_trade=x-1;
+	    ll trade_1=ceil(needed_sticks,sticks_gained_per_trade);
+	    // the additional k-1 comes from the fact that i am still left with k-1 sticks to perform the operations 2 where i in need of k-1 sticks , and l less because 1 stick is used initially in making the trade.. 
+	    // this x-1 comes from the remaining trade to achieve k torches 
+	    // add k where you are considering these remaining k-1 torches => to trade 
+	    ll total_torch_making=k;
+	    cout<<trade_1+total_torch_making<<endl;
+	}
+	return 0;
+
+}
