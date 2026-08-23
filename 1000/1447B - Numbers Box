@@ -1,0 +1,30 @@
+1447B - Numbers Box
+// easy 
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+	int t;
+	cin>>t;
+	while(t--){
+	    int r,c;
+	    cin>>r>>c;
+        int neg=0;
+	    int res=0;
+	    int mini=INT_MAX;
+	    int zeroes=0;
+	    for(int i=0;i<r;i++){
+	        for(int j=0;j<c;j++){
+	            int x;
+	            cin>>x; 
+	            res+=abs(x);
+                mini=min(mini,abs(x));
+	            if(x<0){neg++;}
+	            if(x==0){zeroes++;}
+	        }
+	    }
+	    if(neg%2 && zeroes==0){res-=(2*mini);}
+	    cout<<res<<endl;
+	}
+
+}
