@@ -1,0 +1,53 @@
+1601A - Array Elimination
+// medium based upon the observation
+// THE MAIN IDEA IS => For every bit position, the number of elements having that bit set must be divisible by k
+// and FROM WHERE DID IT COME ? (see below)
+
+// observe carefully, if we choose two numbers, what will happen? let's take 5 (101) and 7 (111)
+// => take their AND, we get 5 (101), and if we subtract this number from both elements, then we will have
+//                                                                       5-5=0 (000), 7-5=2(010)
+// so, after performing the AND operation and subtracting the result, the bits which were common in both elements get removed
+// and what if we take 3 elements => similarly, the bits which are common in all 3 elements will get removed
+// so from here the most IMPORTANT OBSERVATION we can make is that for each set bit, we need to know its count in the array
+
+#include <bits/stdc++.h>
+using namespace std;
+int main()
+{
+    int t;
+    cin>>t;
+    while(t--){
+        int n;
+        cin>>n;
+        vector<int>v(n);
+        int maxi=0;
+        for(int i=0;i<n;i++){
+            cin>>v[i];  
+            maxi=max(maxi,v[i]);
+        }
+        
+        // vector<int> store the value corresponsing to the position
+        vector<int>digit(31,0);
+        
+        // outer loop for digits count ... and inner loop for each digit traversal to find 1
+        for(int i=0;i<30;i++){
+            int count=0;
+            for(int j=0;j<n;j++){
+                if(v[j] & (1<<i)){count++;}
+            }
+            digit[i]=count;
+        }
+        
+        // now actual traversal over the digit vector made 
+       
+        for(int i=1;i<=n;i++){
+            bool check=true;
+            for(int j=0;j<30;j++){
+                if(digit[j]%i!=0){check=false;}
+            }
+            if(check){cout<<i<<" ";}
+        }
+        cout<<endl;
+    }
+    return 0;
+}
