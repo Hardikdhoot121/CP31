@@ -1,0 +1,22 @@
+1373B - 01 Game
+// easy one
+// just cnt the digit => simpler than 800 rating probs
+#include <bits/stdc++.h>
+using namespace std;
+int main() {
+	int t;
+	cin>>t;
+	while(t--){
+	    string s;
+	    cin>>s;
+	    int cnt1=0;
+	    int cnt0=0;
+	    for(int i=0;i<s.size();i++){
+	        if(s[i]=='1')cnt1++;
+	        else cnt0++;
+	    }
+	    int res=min(cnt1,cnt0);
+	    string ans=(res%2)?"DA":"NET";
+	    cout<<ans<<endl;
+	}
+}
