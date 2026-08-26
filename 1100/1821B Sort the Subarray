@@ -1,0 +1,46 @@
+//1821B Sort the Subarray
+// so it is asking for the longest common subsequence from us ... so the approach would be where is hte leftmost and the rightmost index where array differs
+#include <bits/stdc++.h>
+using ll=long long;
+using namespace std;
+int main()
+{   
+    int t;
+    cin>>t;
+    while(t--){
+        int n;
+        cin>>n;
+        vector<int>a(n);
+        vector<int>b(n);
+        for(int i=0;i<n;i++){\
+            cin>>a[i];
+        }
+        for(int i=0;i<n;i++){\
+            cin>>b[i];
+        }
+        int l=0;
+        int r=0;
+        // marking left
+        for(int i=0;i<n;i++){
+            if(a[i]!=b[i]){l=i;break;
+            }
+        }
+        // marking right
+        for(int i=n-1;i>=0;i--){
+            if(a[i]!=b[i]){r=i;break;
+            }
+        }
+        // expanding right
+        for(int i=r;i<n-1;i++){
+            if(b[i+1]>=b[i]){r++;}
+            else{break;}
+        }
+        // expanding left
+        for(int i=l;i>0;i--){
+            if(b[i]>=b[i-1]){l--;}
+            else{break;}
+        }
+        cout<<l+1<<" "<<r+1<<endl;
+    }
+    return 0;
+}
