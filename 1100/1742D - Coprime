@@ -1,0 +1,33 @@
+1742D - Coprime
+easy one 
+
+// since bound of each digit is 1000 we can do O(n square) over the digits if we store each digit corresponding to its last occurance idx
+#include <bits/stdc++.h>
+using namespace std;
+using ll=long long;
+int main()
+{
+    int t;
+    cin>>t;
+    while(t--){
+        int n;
+        cin>>n;
+        vector<int>v(1001,-1);
+        for(int i=0;i<n;i++){
+            int x;
+            cin>>x;
+            v[x]=i;
+        }
+
+        int res=0;
+        for(int i=1;i<1001;i++){
+            if(v[i]==-1) continue;
+            for(int j=i;j<1001;j++){
+                if(v[j]!=-1 && __gcd(i,j)==1){res=max(res,v[i]+v[j]+2);}
+            }
+        }
+        if(res==0){cout<<-1<<endl;}
+        else cout<<res<<endl;
+    }
+    return 0;
+}
