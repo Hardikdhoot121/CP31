@@ -1,0 +1,36 @@
+1891B - Deja Vu
+// medium bcz of good language and digit shift ( adding upper bound concept )
+// the questions is good one because its operation can lead us to trap that we first perform all operatoins and then add the values .... BUT IT IS NOT WHICH IS ASKED US TO DO ... AS SOON AS WE PERFORM OPERATION WE NEED TO UPDATE HTE VALUE 
+// INTUITION => if you write binary representation of the no. you will observe that if we add lesser value then upon updating query none of hte value greater than this less value is possible => so we need to take care that upcomming values should be less then this value only 
+// APPROAHC => Iterate through the queries while tracking the smallest x value processed so far, min_x; execute a new query only if x_i < min_x, then perform the modification and update min_x = x_i.
+
+#include <bits/stdc++.h>
+using ll=long long;
+using namespace std;
+int main() {
+    ll t;
+    cin>>t;
+    while(t--){
+        ll n,q;
+        cin>>n>>q;
+        vector<int>a(n);
+        vector<int>x(q);
+        for(int i=0;i<n;i++){cin>>a[i];}
+        for(int i=0;i<q;i++){cin>>x[i];}
+        
+        // now traversing over the value 
+        ll upper=31;
+        for(int i=0;i<q;i++){
+            if(x[i]>=upper){continue;}
+            ll val=pow(2,x[i]);
+            for(int j=0;j<n;j++){
+                if(a[j]%val==0){
+                    a[j]+=(val/2);
+                }
+            }
+            upper = x[i]; 
+        }
+        for(int i=0;i<n;i++){cout<<a[i]<<" ";}cout<<endl;
+    }
+
+}
