@@ -1,0 +1,54 @@
+1869B - 2D Traveling
+
+// easy 
+// just construction based 
+#include <bits/stdc++.h>
+using namespace std;
+using ll = long long;
+
+int main() {
+    ll t;
+    cin >> t;
+
+    while(t--) {
+        ll n, k, a, b;
+        cin >> n >> k >> a >> b;
+
+        vector<pair<ll,ll>> v(n);
+
+        for(int i = 0; i < n; i++) {
+            cin >> v[i].first >> v[i].second;
+        }
+
+        ll r1 = v[a-1].first;
+        ll c1 = v[a-1].second;
+
+        ll r2 = v[b-1].first;
+        ll c2 = v[b-1].second;
+
+        // Direct travel
+        ll direct = abs(r2-r1) + abs(c2-c1);
+
+        // No major cities
+        if(k == 0) {
+            cout << direct << endl;
+            continue;
+        }
+
+        ll near1 = LLONG_MAX;
+        ll near2 = LLONG_MAX;
+
+        // Nearest major city to a and b
+        for(int i = 0; i < k; i++) {
+            near1 = min(near1,
+                        abs(v[i].first-r1) + abs(v[i].second-c1));
+
+            near2 = min(near2,
+                        abs(v[i].first-r2) + abs(v[i].second-c2));
+        }
+
+        ll viaMajorCities = near1 + near2;
+
+        cout << min(direct, viaMajorCities) << endl;
+    }
+}
