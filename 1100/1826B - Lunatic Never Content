@@ -1,0 +1,25 @@
+// 1826B - Lunatic Never Content
+// from the problem only it is clear that we are given with the palindrome than think somewhere around front nd back traversal 
+// so the most probable approach which strik to my mind was traverse from front and back and find the min different of element except the difference 0 but will it always going to work ??? 
+// THINGKING IN CORRECT DIRECTION BUT WHAT IF LETS SAY FIRST WE FOUND DIFFERENCE TO BE 15 THEN DIFF AS 10 ... WILL 10 BE MY ANSWER ?? 
+// EG => 1 4 14 16 no neither 15 nor 10 would be my answer answer would be gcd of both that is 5 ... and what is what we are required to count ... 
+// JUST TRY TO FORM YOUR OWN TEST CASE AND DRY RUN UPON THEM ... AND EVEN MOD DIVISION IN SEQUENCE IS ITSELF HINT TO THIS APPRACH 
+
+#include <bits/stdc++.h>
+using namespace std;
+using ll = long long;
+const ll MOD = 1e9 + 7;
+int main() {
+    int t;
+    cin >> t;
+    while (t--) {
+        int n;
+        cin >> n;
+        vector<int>v(n);
+        for(int i=0;i<n;i++){cin>>v[i];}
+        if(n==1){cout<<0<<endl;continue;}
+        ll res=abs(v[0]-v[n-1]);
+        for(int i=1;i<n/2;i++){res=__gcd(res,(ll)abs(v[i]-v[n-i-1]));}
+        cout<<res<<endl;
+    }
+}
