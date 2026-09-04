@@ -1,0 +1,30 @@
+1731B - Kill Demodogs
+
+// easy one just try to draw the weighted grid for n=3,4,5 you would be able to figure up the mathematical expression of summation 2n^2-n; 
+// instead of writing x * inverse(6) % mod => we write x * 166666668 % mod
+// becuase 166666668*6 % mod === 1 which is the modular inverse only 
+// instead of using the generalized result from fermet little theorem we use this expression for generalized precomputed integers inverse like 2,3, etc 
+// inv2 = 500000004
+// inv3 = 333333336
+// inv6 = 166666668
+#include <bits/stdc++.h>
+using namespace std;
+using ll=long long;
+const ll mod=1e9+7;
+int main()
+{
+    int t;
+    cin>>t;
+    while(t--){
+        ll n;
+        cin>>n;
+        ll ans =n%mod;
+        ans = ans*(n+1) %mod;
+        ans = ans*(4*n-1) %mod;
+        ans = ans* 166666668 %mod; // inv(6)
+        ans = ans* 2022%mod;
+        cout<<ans<<endl;
+    }
+
+    return 0;
+}
