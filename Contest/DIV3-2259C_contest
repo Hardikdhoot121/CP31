@@ -1,0 +1,73 @@
+https://codeforces.com/contest/2259/problem/C
+
+/*
+Problem Summary:
+- Given an array 'a' of length n containing elements -1, 0, or 1.
+- We need to replace every -1 with either 0 or 1.
+- Goal: Maximize the score of 'a', which is defined as the maximum length of a 
+  contiguous subarray framed by '1's at both ends with only '0's in between.
+
+Key Edge Cases:
+1. All elements are -1: Result should be [1, 0, 0, ..., 0, 1] to maximize the length span to n.
+2. All elements are 0: Result remains all 0s (score = 0).
+3. Array length n = 1 with [-1]: Result is [1] (score = 1).
+4. Multiple existing 1s: Replacing -1s outside the existing 1s extends the boundary, 
+   while replacing -1s inside existing 1s can break the valid contiguous zero segment.
+5. No 1s initially present (only 0s and -1s): Pick the first -1 and last -1 to form 
+   the maximum possible span [1, 0, 0, ..., 0, 1].
+*/
+
+
+// GOOD problem => AGAR PATTERN PAKAD LIYA THEN EASY ONE AND PKD MAI NHI AAYA TOH GAND MARI 
+// simple code he hai apan ko pucha tha ki we need to find the max subarray length jo 1 sai start and end ho and beech mai 0 aaye
+// THOUGHT PROCESS => 
+// fowrard traversal karunga and first 1 index ko mark kar dunga agar uss sai paile -1 aa raha hai toh -1 ko 1 bana do ... and similar thing last wale kai saath bhi karunga ki agar peeche sai 1 mila toh usko mark karke wahi break kar dunga , then window mil jayegi valid wali and agar -1 he mil gya toh usko 1 mai convert karunga 
+// ab backe huai sare element that comes inside the window would be marked as 0 only 
+
+// CODE 
+#include<bits/stdc++.h>
+using namespace std;
+using ll=long long;
+int main(){
+    int t; 
+    cin >> t;
+    while (t--) {
+        int n; 
+        cin >> n; 
+        vector<int> v(n);
+        for (int &g: v) cin >> g;
+        int fr = -1, ls = -1, cnt1 = 0;
+        for (int i = 0; i < n; i++) {
+            if (v[i] == 1) cnt1++;
+            if (v[i] == -1) {
+                if (fr == -1) fr = i;
+                ls = i;
+            }
+        }
+        // forward traversal mai window mark karunga 
+        for (int i = 0; i < n; i++) {
+            if (v[i] == 1) break;
+            if (i == fr) {
+                v[i] = 1; break;
+            }
+        }
+        // backward traversal mai window mark kaurnga 
+        for (int i = n - 1; i >= 0; i--) {
+            if (v[i] == 1) break;
+            if (i == ls) {
+                v[i] = 1; break;
+            }
+            
+        }
+        // now after making the window and replacing the end points with 1 each => we will make every thing inside to be 0;
+        for (int i = 0; i < n; i++) {
+            if (v[i] == -1) v[i] = 0;
+        }
+        
+        for (int i = 0; i < n; i++) {
+            cout<<v[i]<<" ";
+        }
+        cout << endl;
+    }
+    return 0;
+}
