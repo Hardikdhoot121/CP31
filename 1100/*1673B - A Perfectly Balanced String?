@@ -1,0 +1,37 @@
+*1673B - A Perfectly Balanced String?
+
+// Medium Quesiton 
+// here the crucial observation is that the string will only be balanced with all the subsequences when it is periodic repeating string eg. abcabc => Take any substring it will always remain balanced 
+// eg. abcba => here if we take bcb subsequences then a=0 and b=2 can cause difference greater than one so unbalanced , causing disparity 
+// so we just need to check if the string is periodic then possible and non periodic then not possible 
+
+// ACTUAL THOUGHT :-
+// Problem: A Perfectly Balanced String
+// Intuition: If string has 'k' unique characters, any two occurrences of the same character must have all other (k-1) unique characters between them. This forces the string to be strictly periodic with period k (s[i] == s[i - k]).
+
+#include<bits/stdc++.h>
+using namespace std;
+using ll=long long;
+int main(){
+    int t;
+    cin >> t;
+    while(t--){
+        string s;
+        cin >> s;
+        int n = s.length();
+        unordered_set<char> st(s.begin(), s.end());
+        int k = st.size();
+        
+        bool ok = true;
+        for(int i = k; i < n; i++){
+            if(s[i] != s[i - k]){
+                ok = false;
+                break;
+            }
+        }
+        if(ok) cout << "YES"<<endl;
+        else cout << "NO"<<endl;
+    }
+    return 0;
+}
+}
