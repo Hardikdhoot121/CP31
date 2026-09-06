@@ -1,0 +1,67 @@
+// Problem: Treasure Map Destruction (Constructive Version)
+// Explanation: 
+// 1. Array 'a' me islands ka distance matrix hai jisme -1 destroyed elements hain.
+// 2. Minimum distance bound build karne ke liye, array 'd' me original distances ko propagation logic se pass karte hain: agar cell X par distance K chahiye, toh neighbor par minimum K-1 hona zaroori hai.
+// 3. Propagation ke baad jahan bhi d[i] == 0 rehta hai, wahan island par Treasure ('1') aana COMPULSORY hai.
+// 4. Compact string banake array 'h' me un compulsory '1's se real distance reverse-calculate karte hain.
+// 5. Akhir me, reconstructed distance 'h' ko original given inputs 'a' (jahan -1 na ho) se match karte hain. Contradiction milne par '-1', warna final binary string output print karte hain.
+
+// Intuition: Given distances are propagated left and right to determine minimum distance requirements at each index. Indexes where the required distance reduces to 0 force a compulsory treasure ('1'). Finally, actual shortest distances from these placed treasures are reconstructed and verified against the initial non-destroyed constraints.
+
+#include<bits/stdc++.h>
+using namespace std;
+using ll=long long;
+
+int main(){
+    ios_base::sync_with_stdio(false);
+    cin.tie(NULL);
+
+    int T;
+    cin >> T;
+    while(T--){
+        int n;
+        cin >> n;
+        vector<int> a(n), d(n, 0), h(n);
+        int inf = 1e9;
+
+        for(int i = 0; i < n; i++){
+            cin >> a[i];
+            if(a[i] != -1) d[i] = a[i];
+            else d[i] = 0;
+        }
+
+        // Distance propagation to set lower bounds for treasure placement
+        for(int i = n - 1; i > 0; i--) d[i - 1] = max(d[i - 1], d[i] - 1);
+        for(int i = 0; i < n - 1; i++) d[i + 1] = max(d[i + 1], d[i] - 1);
+
+        // Mark compulsory treasures (d[i] == 0) and initialize reconstructed distances
+        for(int i = 0; i < n; i++){
+            if(d[i] == 0) h[i] = 0;
+            else h[i] = inf;
+        }
+
+        // Reconstruct actual distances from placed treasures
+        for(int i = n - 1; i > 0; i--) h[i - 1] = min(h[i - 1], h[i] + 1);
+        for(int i = 0; i < n - 1; i++) h[i + 1] = min(h[i + 1], h[i] + 1);
+
+        // Verify constructed distances against original non-destroyed input
+        bool flag = false;
+        for(int i = 0; i < n; i++){
+            if(a[i] != -1 && a[i] != h[i]){
+                flag = true;
+                break;
+            }
+        }
+
+        if(flag){
+            cout << -1 << endl;
+        } else {
+            for(int i = 0; i < n; i++){
+                if(d[i] == 0) cout << '1';
+                else cout << '0';
+            }
+            cout << endl;
+        }
+    }
+    return 0;
+}
