@@ -1,0 +1,53 @@
+1610B - Kalindrome Array
+// Problem: Kalindrome Array
+// Explanation: Array me pehla mismatch (v[l] != v[r]) dhoondo. Kalindrome banane ke liye hume ya toh v[l] ko poore array se skip karna hoga ya v[r] ko. Helper function do naye two-pointer loops run karke dono candidates ko verify karta hai.
+// Intuition: Since we can delete all occurrences of at most ONE element, the very first mismatched pair forces our choice: either delete element 1 or element 2. If neither produces a valid palindrome, it is impossible.
+
+#include<bits/stdc++.h>
+using namespace std;
+using ll=long long;
+bool check(vector<int>& v, int skip){
+    int l = 0, r = v.size() - 1;
+    while(l < r){
+        if(v[l] == skip) l++;
+        else if(v[r] == skip) r--;
+        else if(v[l] != v[r]) return false;
+        else { l++; r--; }
+    }
+    return true;
+}
+
+int main(){
+    int t;
+    cin >> t;
+    while(t--){
+        int n;
+        cin >> n;
+        vector<int> v(n);
+        for(int i = 0; i < n; i++) cin >> v[i];
+        int l = 0, r = n - 1;
+        int ele1 = -1, ele2 = -1;
+        while(l < r){
+            if(v[l] == v[r]){
+                l++; r--;
+            } else {
+                ele1 = v[l];
+                ele2 = v[r];
+                break;
+            }
+        }
+
+        // Agar mismatch mila hi nahi, array pehle se hi palindrome hai
+        if(ele1 == -1){
+            cout << "YES"<<endl;
+        } 
+        // Either skipping ele1 works OR skipping ele2 works
+        else if(check(v, ele1) || check(v, ele2)){
+            cout << "YES"<<endl;
+        } 
+        else {
+            cout << "NO"<<endl;
+        }
+    }
+    return 0;
+}
