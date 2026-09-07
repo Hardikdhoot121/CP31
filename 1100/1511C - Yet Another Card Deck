@@ -1,0 +1,30 @@
+1511C - Yet Another Card Deck
+// easy one 
+// Problem: Card Deck Simulation / Top Color Queries
+// Explanation: Since colors are limited (1 to 50), we only track the 1-based index of the first occurrence of each color. For each query, we print its current index, increment the index of all colors currently placed above it (< ans), and set the queried color's index to 1.
+// Intuition: Cards of the same color below its first occurrence are never accessed first, so tracking only the topmost card for each of the 50 colors reduces array movement from O(N) to O(50) per query.
+
+#include<bits/stdc++.h>
+using namespace std;
+using ll=long long;
+
+int main(){
+    int n, q;
+    if(!(cin >> n >> q)) return 0;
+    vector<int> pos(51, n + 1);
+    for(int i = 1; i <= n; i++){
+        int x; cin >> x;
+        if(pos[x] == n + 1) pos[x] = i;
+    }
+    while(q--){
+        int col; cin >> col;
+        int idx = pos[col];
+        cout << idx << (q == 0 ? "" : " ");
+        for(int i = 1; i <= 50; i++){
+            if(pos[i] < idx) pos[i]++;
+        }
+        pos[col] = 1;
+    }
+    cout << endl;
+    return 0;
+}
