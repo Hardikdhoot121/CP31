@@ -1,0 +1,36 @@
+// Problem: Paint the Array
+// Explanation: Alternate indices ke numbers ko ek common divisor $d$ divide karega, aur baki alternate indices ko divide NAHI karna chahiye. Unka GCD calculate karke opposite set par check chalaate hain.
+// Intuition: Odd positions ka sabse bada possible candidate GCD(odd_elements) hai aur Even positions ka candidate GCD(even_elements) hai. Dono me se jo opposite positions ko divide na kare, wahi valid answer hai.
+#include<bits/stdc++.h>
+using namespace std;
+using ll=long long;
+
+int main(){
+    int t;
+    cin >> t;
+    while(t--){
+        ll n;
+        cin >> n;
+        vector<ll> v(n);
+        for(ll i = 0; i < n; i++) cin >> v[i];
+        if(n==1){cout<<v[0]<<endl;continue;}
+        ll g=v[0];
+        ll h=v[1];
+        bool check_g=true;
+        bool check_h=true;
+        for(ll i=0;i<n;i++){
+            if(i%2==0){g=__gcd(g,v[i]);}
+            else{h=__gcd(h,v[i]);}
+        }
+        for(ll i=1;i<n;i+=2){
+            if(v[i]%g==0){check_g=false;}
+        }
+        for(ll i=0;i<n;i+=2){
+            if(v[i]%h==0){check_h=false;}
+        }
+        if(check_g){cout<<g<<endl;}
+        else if(check_h){cout<<h<<endl;}
+        else{cout<<0<<endl;}
+    }
+    return 0;
+}
