@@ -1,0 +1,44 @@
+*1631B - Fun with Even Subarrays
+// medium one 
+// Damn good question for 1100 rated problems => here the catch is the last element if you dry run carefully you will observe that it is the last element only which remains unchanged => from our idea is to expand the window form the last 
+    THE CRUCIAL POINT WAS THAT ONLY KI LAST ELEMENT DHUND LO YOU WOULD GET THE INTUITION TOO ... 
+// Problem: Fun with Even Subarrays
+// Explanation: Array ke saare elements ko last element v[n-1] ke equal banana hai. Suffix se start karke matching elements count karte hain (k). Mismatch milne par 1 operation karke k elements ko double (2*k) kar dete hain.
+// Intuition: Since operations apply onto contiguous subarrays ending at n, doubling the suffix length greedily at each step minimizes total operations required to cover the array.
+// Time Complexity (TC): O(n)
+#include<bits/stdc++.h>
+using namespace std;
+using ll=long long;
+
+int main(){
+    int t;
+    cin >> t;
+    while(t--){
+        int n;
+        cin >> n;
+        vector<int> v(n);
+        for(int i = 0; i < n; i++) cin >> v[i];
+        int target = v[n - 1];
+        int k = 0;
+        int ans = 0;
+
+        // Count initial trailing elements matching target
+        int i = n - 1;
+        while(i >= 0 && v[i] == target){
+            k++;
+            i--;
+        }
+        if(i==-1){cout<<0<<endl;continue;}
+        while(k < n){
+            if(n - 1 - k >= 0 && v[n - 1 - k] == target){
+                k++;
+            } else {
+                ans++;
+                i-=k;
+                k *= 2;
+            }
+        }
+        cout << ans << endl;
+    }
+    return 0;
+}
