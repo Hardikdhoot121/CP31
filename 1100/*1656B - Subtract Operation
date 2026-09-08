@@ -1,0 +1,31 @@
+*1656B - Subtract Operation
+// Medium one until you figure out pattern 
+// MOST IMPORTATNLY MARKED IT AS IMPORTANT BECUASE IN THIS QUESTION IF YOU USE UNORDERED SET THEN IN AVERAGE CASE YOU WILL GOING TO GET TLE DUE TO LINEAR TC RATHER THEN LOG. TC 
+// GOOD QUESION AISE SAMAJ NAHI AAYEGA => PEN PAPER PAI YEH OPERAITON LIKH KAI EXPRESSION RESOLVE KARO , you will going to get a beautiful fact thing that if you find any number ai-aj =k then you would be able to product this value with subtraction operaiton 
+// so better to write  ai - K => find valid aj in the array , SOMEWHAT SIMILAR TO TWO SUM PROBLEM  
+#include<bits/stdc++.h>
+using namespace std;
+using ll=long long;
+
+int main(){
+    int t;
+    cin >> t;
+    while(t--){
+        ll n,k;
+        cin >>n>>k;
+        set<ll>st;
+        bool check=false;
+        for(ll i = 0; i < n; i++){
+            ll x;
+            cin>>x;
+            // elements could be both added or subtracted bro 
+            if(st.find(x-k) != st.end() || st.find(x+k) != st.end()){
+                check=true;
+            }
+            st.insert(x);
+        } 
+        if(check){cout<<"yes"<<endl;}
+        else cout<<"No"<<endl;
+    }
+    return 0;
+}
