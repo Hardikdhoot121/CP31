@@ -1,0 +1,53 @@
+1498B - Box Fitting
+// Good question on bitmasking based on teh optimizaton with the given fact that comming blocks are of the order of power of 2
+// we need to stack the blocks and that too in such a order that height is minimum , so we want to fill the entire row of possible then switch to the next row
+
+// intuition
+// Treat each row as a container of capacity W; since all widths are powers of 2, we only need to store frequencies of 31 possible widths.
+// For every row, greedily place as many largest rectangles as possible, then move to smaller widths.
+
+// approach
+// v[i] stores the number of remaining rectangles with width 2^i; for each row, take min(v[i], remaining/2^i) rectangles.
+// Update the frequencies and remaining capacity, and keep creating rows until all n rectangles are placed.
+
+#include <bits/stdc++.h>
+using namespace std;
+using ll=long long;
+int bits(int x){
+    int cnt=0;
+    while(x!=1){
+        x/=2;
+        cnt++;
+    }
+    return cnt;
+}
+int main() {
+    ll t;
+    cin>>t;
+    while(t--){
+        ll n,k;
+        cin>>n>>k;
+        vector<int>v(31,0); // This will store the set bit idx corresponding to the freq 
+        for(int i=0;i<n;i++){
+            int x;
+            cin>>x;
+            v[bits(x)]++;
+        }
+        
+        int ans=0;
+        // now assigning each bit in the row of size k
+        while(n>0){
+            int remaining=k;
+            for(int j=30;j>=0;j--){
+                if(v[j]==0)continue;
+                ll value=1<<j;
+                ll take=min((ll)v[j],(ll)remaining/value);
+                n-=take;
+                v[j]-=take;
+                remaining-=(take*value);
+            }
+            ans++;
+        }    
+        cout<<ans<<endl;   
+    }
+}
