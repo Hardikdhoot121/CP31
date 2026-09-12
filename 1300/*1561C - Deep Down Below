@@ -1,0 +1,37 @@
+1561C - Deep Down Below
+// easy question => just need to store each column minimum power then global minimum power 
+// initially based upon my observation => i got the thought process as first to calculate the minimum requirement for each of the cave and out of these minimal requirement i will find the global minimal requirement
+// local optimization => global optimization
+
+//CODE 
+#include <bits/stdc++.h>
+using namespace std;
+using ll=long long;
+int main() {
+    ll t;
+    cin>>t;
+    while(t--){
+        ll n;
+        cin>>n;
+        vector<pair<ll,ll>>v;
+        while(n--){
+            ll m;
+            cin>>m;
+            ll minimal=0;
+            for(ll i=0;i<m;i++){
+                ll x;
+                cin>>x;
+                minimal=max(minimal,x-i+1);
+            }
+            v.push_back({minimal,m});
+        }
+        sort(v.begin(),v.end());
+        ll ans=0;
+        ll addition=0;
+        for(ll i=0;i<v.size();i++){
+            ans=max(ans,v[i].first-addition);
+            addition+=v[i].second;
+        }
+        cout<<ans<<endl;
+    }
+}
