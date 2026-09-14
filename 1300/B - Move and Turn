@@ -1,0 +1,23 @@
+// medium problem based on the observation => little toughter to strike
+// Problem: Move and Turn
+// Explanation: Since the robot alternates axis on every step, total steps 'n' split into independent horizontal and vertical 1D walks. For even 'n', steps split equally as (n/2, n/2). For odd 'n', steps split as (n/2 + 1, n/2) or vice versa with no coordinate overlap.
+// Intuition: The 2D grid path decomposes into two orthogonal 1D coordinate choices. Multiplying the number of reachable points along each axis gives the total valid destination grid points.
+
+#include<bits/stdc++.h>
+using namespace std;
+using ll=long long;
+
+int main(){
+    int n;
+    if(cin >> n){
+        ll k = n / 2;
+        ll ans;
+        if(n % 2 == 0){
+            ans = (k + 1) * (k + 1);
+        } else {
+            ans = 2 * (k + 1) * (k + 2);
+        }
+        cout << ans << endl;
+    }
+    return 0;
+}
