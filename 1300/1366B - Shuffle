@@ -1,0 +1,31 @@
+1366B - Shuffle
+// observation based => language is good rest it is easy one 
+// Since N is too large, the prefix sum approach is not feasible and gets discarded. Instead, a cleaner approach is to maintain a reachable range [L, R], initially starting at position $x$. We then expand this range to the left and right whenever a query interval overlaps with our current range containing the valid 1. 
+
+// Problem: Shuffle
+// Explanation: Maintain a single active contiguous range [L, R] where '1' can potentially exist (initially [x, x]). For each operation [l, r], if it overlaps with [L, R], expand the active range to [min(L, l), max(R, r)].
+// Intuition: Swapping allows '1' to reach any position in a range [l, r] as long as '1' is already present somewhere inside that range. Merging overlapping ranges tracks all reachable indices in O(1) space per query.
+
+// CODE 
+#include<bits/stdc++.h>
+using ll=long long;
+using namespace std;
+int main(){
+    ll t;
+    cin>>t;
+    while(t--){
+        ll n,x,m;
+        cin>>n>>x>>m;
+        ll L=x;
+        ll R=x;
+        while(m--){
+            ll l, r;
+            cin >>l>>r;
+            if(max(L, l) <= min(R, r)){ //Check if [l, r] overlaps with active range [L, R]
+                L = min(L, l);
+                R = max(R, r);
+            }
+        }
+        cout<<R-L+1<<endl;
+    }
+}
