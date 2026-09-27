@@ -1,0 +1,46 @@
+// CODEFORCES CONTEST DIV2_C 
+https://codeforces.com/contest/2269/problem/C
+// OVERALL THIS PROBLEM IS GOOD ONE BUT USES SIMPLE CONCEPT TWO POINTER FROM STARTING AND THE END DUE TO SYMMETRIC PAIRING 
+
+// Agar dhyaan sai paper par dry run karke dekho toh you will get ki yaha do case banenge, since we are required to select element which could be the kth from either left or the kth from right, so we have two cases => 
+// 1. either your kth element from left and kth element from right range does not overlap, in that case you will observe that the elements in the range k <= i <= n-k+1 are always included (these form the middle part), and for the remaining elements (first k-1 elements and last k-1 elements) we are required to choose the pair of max greedily one by one. SO OVERALL THE FLOW IS: COMPUTE MIDDLE ELEMENT SUM + FOR EACH SYMMETRIC PAIR FROM THE FIRST AND LAST K-1 ELEMENTS, ADD THE MAX ONE BY ONE.
+// 2. what if the ranges overlap (or simply 2*k > n)? Then in such cases, since the interval is overlapping, if we want the kth element from starting and the kth from ending too, then we just simply need to select any one of them as mentioned in the question... meaning from the 1st half (moving forward) and from the 2nd half (moving in reverse order) we need to select consecutive elements, so simply taking the max of each symmetric pair will give you the answer (because in this case there is no middle element which is left idle).
+
+#include<bits/stdc++.h>
+using namespace std;
+using ll=long long;
+int main(){
+    int t;
+    cin>>t;
+    while(t--){
+        ll n,k;
+        cin>>n>>k;
+        vector<ll>v(n+1);
+        for(int i=1;i<=n;i++){
+            cin>>v[i];
+        }
+        ll sum=0;
+        // mid range element 
+        for(int i=1;i<=n;i++){
+            if(i>=k && i<=n-k+1){
+                sum+=v[i];
+                continue;
+            }
+        }
+        for(int i=1;i<k;i++){
+            if(i<=n-k+1){
+                sum+=max(v[i],v[n-i+1]);
+            }
+        }
+        cout<<sum<<endl;
+    }
+    return 0;
+}
+
+// APPROACH 2. WHICH I THOUGHT IN THE CONTEST AND LUCKLY IT HAVE PASSED ALL THE TEST CASES 
+// DEQUE APPROACH — direct simulation using deque.
+// At each step, compare k-th from left (dq[k-1]) and k-th from right (dq[size-k]),
+// pick the larger one, add to score, and erase it. Repeat until size < k.
+// This is always correct (exact simulation) but erase in middle costs O(n),
+// making worst case O(n^2) which is above the given constraints.
+// It may still pass if test cases are weak, but not feasible in the long run.
