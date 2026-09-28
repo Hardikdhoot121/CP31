@@ -1,0 +1,105 @@
+// 
+// the question is all about reading and proper understanding and figuring out the pattern
+// INTUITION : so the first observation one should take is TO BE DIVISIBLE BY 3, number element should have pop count as EVEN... but even pop count does not always mean ki 3 ka he divisible hoga => and this thing is applicable to only those numbers which are 4 bit, 5 bit par applicable nhi hai like 10101 giving 21 but odd pop count
+
+// APPROACH => odd pop count wale kabhi bhi 3 kai multiple nhi ban sakte ... pop count even hai like 5 tab he operation perform karke i can make them multiple of 3 ... editorial 2 cases mai prove karta hai : Case 1 => agar koi odd pop count wala element hai toh usko buffer banao aur har even pop count wale element ko 0 bana do (0 is divisible by 3) ... Case 2 => agar saare elements even pop count ke hai toh a[1] ko buffer banao aur a[2..n] ko 0 banao, array ban jayega [x,0,0,...,0] jaha x = XOR of all, ab x even pop count ka hoga ... x = 5 ya 10 ho sakta hai (baaki even pop count values already 3-divisible hai) ... x=5 => (5,0) XOR 3 => (6,3) both divisible, x=10 => (10,0) XOR 3 => (9,3) both divisible ... CONCLUSION => Answer = Count of elements with EVEN pop count
+
+// NEW LEARNING IS THAT ... XOR kisi value se karne pe pop count parity preserve hoti hai AGAR us value ka pop count even ho ... aur "even pop count => 3-divisible" SIRF 4-bit numbers ke liye valid hai ... parity invariant problems mai bahut kaam aata hai ... kabhi kabhi answer sirf ek simple count hota hai, overthinking mat karo
+
+// TC FOR THIS QUESTION => O(n + q) per test case, Space O(n)
+
+// A EXCELLENT EXAMPLE CASE WITH PROPER DRY RUN OF IT ENTIRELY :
+// Input :
+//   3
+//   2 1
+//   10 3
+//   1 0
+//   3 3
+//   15 1 5
+//   3 0
+//   1 10
+//   2 0
+//   4 0
+//   1 2 3 4
+//
+// --- Test Case 1 ---
+// n=2, q=1, a = [10, 3]
+// Initial:
+//   10 = 1010 -> pop count 2 (even) -> count++
+//   3  = 0011 -> pop count 2 (even) -> count++
+//   ans = 2
+// Update 1: p=1, x=0
+//   Purani a[1]=10 (even) -> ans--
+//   a[1] = 0
+//   0 = 0000 -> pop count 0 (even) -> ans++
+//   ans = 2
+// Output: 2 2
+//
+// --- Test Case 2 ---
+// n=3, q=3, a = [15, 1, 5]
+// Initial:
+//   15 = 1111 -> pop count 4 (even) -> count++
+//   1  = 0001 -> pop count 1 (odd)  -> skip
+//   5  = 0101 -> pop count 2 (even) -> count++
+//   ans = 2
+// Update 1: p=3, x=0
+//   Purani a[3]=5 (even) -> ans--
+//   a[3] = 0
+//   0 (even) -> ans++
+//   ans = 2
+// Update 2: p=1, x=10
+//   Purani a[1]=15 (even) -> ans--
+//   a[1] = 10
+//   10 = 1010 -> pop count 2 (even) -> ans++
+//   ans = 2
+// Update 3: p=2, x=0
+//   Purani a[2]=1 (odd) -> ans same
+//   a[2] = 0
+//   0 (even) -> ans++
+//   ans = 3
+// Output: 2 2 2 3
+//**D - What a SauSaGe! It's All Meat
+HARD ONE -> https://codeforces.com/contest/2269/problem/D
+
+// --- Test Case 3 ---
+// n=4, q=0, a = [1, 2, 3, 4]
+// Initial:
+//   1 = 0001 -> pop count 1 (odd)  -> skip
+//   2 = 0010 -> pop count 1 (odd)  -> skip
+//   3 = 0011 -> pop count 2 (even) -> count++
+//   4 = 0100 -> pop count 1 (odd)  -> skip
+//   ans = 1
+// Output: 1
+
+#include<bits/stdc++.h>
+using namespace std;
+using ll=long long;
+
+int main(){
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    int t;
+    cin>>t;
+    while(t--){
+        ll n,q;
+        cin>>n>>q;
+        vector<ll>a(n+1);
+        ll ans=0;
+        for(int i=1;i<=n;i++){
+            cin>>a[i];
+            if(__builtin_popcount(a[i])%2==0) ans++;
+        }
+        cout<<ans<<" ";
+        while(q--){
+            ll p,x;
+            cin>>p>>x;
+            if(__builtin_popcount(a[p])%2==0) ans--;
+            a[p]=x;
+            if(__builtin_popcount(a[p])%2==0) ans++;
+            cout<<ans<<" ";
+        }
+        cout<<endl;
+    }
+    return 0;
+}
