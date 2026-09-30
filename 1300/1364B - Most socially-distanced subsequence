@@ -1,4 +1,5 @@
 // 1364B - Most socially-distanced subsequence
+// easy one observation based 
 // Problem: Most Socially-Distanced Subsequence
 // Explanation: Retain only boundary elements and local extrema (peaks/valleys). Monotonic middle elements do not contribute extra distance variation and are safely removed to minimize subsequence length.
 // Intuition: For any three consecutive numbers forming a monotonic sequence (a < b < c or a > b > c), |a-b| + |b-c| = |a-c|. Thus, keeping middle element 'b' increases length without adding total distance, making local extrema optimal.
