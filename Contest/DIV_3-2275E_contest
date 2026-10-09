@@ -1,0 +1,133 @@
+// GOOD PROBLEM -> BINARY SEARCH + FREEZING STATE 
+https://codeforces.com/contest/2275/problem/D
+/**
+ * Problem: Precision Alignment
+ * 
+ * ============================================================================
+ * 1. CONCEPT
+ * ============================================================================
+ * - Invariant Analysis & State Classification:
+ *   Evaluating whether transitions between states allow infinite growth,
+ *   permanent lock (deadlock), or require breaking a barrier.
+ * - Monotonic Cost Function:
+ *   Checking if the operations required to make all elements >= M strictly 
+ *   increases with M.
+ * - Binary Search on Answer (Maximize the Minimum):
+ *   Standard framework to find the optimal global floor value under a resource constraint k[cite: 2, 3].
+ *
+ * ============================================================================
+ * 2. INTUITION
+ * ============================================================================
+ * - Adjustments shift one element based on the difference of the other two[cite: 2].
+ * - When an order like a > b exists, incrementing c does not change the relation (a - b)[cite: 2, 3].
+ *   This creates an infinite generator where each operation yields +1 sum at a 1:1 cost[cite: 3].
+ * - If a lab is in a non-decreasing order (a <= b <= c), no immediate move yields +1[cite: 2, 3].
+ *   Instead of giving up, we can deliberately decrease one element to invert the order,
+ *   converting the system into an unbounded generator[cite: 3].
+ *
+ * ============================================================================
+ * 3. IMPORTANT POINTS
+ * ============================================================================
+ * - Case 1: Dead State (a == b && b == c)
+ *   All differences are 0, sgn() is permanently 0, meaning the sum cannot change[cite: 2, 3].
+ *   This acts as a hard upper bound (cap) across all labs[cite: 3].
+ * - Case 2: Trapped State (a <= b <= c && !(a == b == c))
+ *   Requires e = min(b - a, c - b) + 1 operations to break the non-decreasing order[cite: 3].
+ * - Case 3: Free State (Order is already broken, e.g., a > b or b > c)
+ *   Sum can be grown indefinitely at exactly 1 operation per +1 sum[cite: 3].
+ * - Cost Equation with 2*e:
+ *   Breaking out of a trapped state costs e operations, but also temporarily reduces
+ *   the sum by e[cite: 3]. Rebuilding back to target M requires (M - (S - e)) + e = (M - S) + 2*e[cite: 3].
+ *
+ * ============================================================================
+ * 4. LEARNINGS
+ * ============================================================================
+ * - Never assume a state is unreachable or "dead" just because immediate positive moves are absent[cite: 2, 3].
+ *   Sometimes sacrificing score temporarily (negative moves) unlocks unbounded growth[cite: 3].
+ * - In competitive programming operations, always test if an operation alters its own driving condition.
+ *   If not, it forms an infinite loop/cycle[cite: 3].
+ * - Distinguish between "Deadlock" (a == b == c) and "Temporary Lock" (a <= b <= c)[cite: 3].
+ *
+ * ============================================================================
+ * 5. APPROACH
+ * ============================================================================
+ * 1. For each lab:
+ *    - Calculate initial sum S = a + b + c[cite: 2, 3].
+ *    - Mark `dead` if a == b == c[cite: 3].
+ *    - If dead, update global `cap = min(cap, S)`[cite: 3].
+ *    - If trapped (a <= b <= c && !dead), compute e = min(b - a, c - b) + 1, else e = 0[cite: 3].
+ * 2. Set Binary Search bounds:
+ *    - low = min(S_i)
+ *    - high = min(cap, low + k)[cite: 3]
+ * 3. Binary Search Check(mid):
+ *    - For each lab where S < mid:
+ *      - If lab is dead -> return false (cannot grow)[cite: 3].
+ *      - Add cost: (mid - S) + 2 * e[cite: 3].
+ *    - If total required operations <= k -> mid is achievable[cite: 2, 3].
+ * ============================================================================
+ */
+
+#include <bits/stdc++.h>
+using namespace std;
+using ll = long long;
+
+int main() {
+    ios_base::sync_with_stdio(false);
+    cin.tie(NULL);
+
+    ll t;
+    cin >> t;
+    while (t--) {
+        int n;
+        ll k;
+        cin >> n >> k;
+
+        vector<ll> s(n), e(n);
+        vector<int> dead(n);
+        ll lo = 4e18, cap = 4e18;
+
+        for (int i = 0; i < n; i++) {
+            ll a, b, c;
+            cin >> a >> b >> c;
+            s[i] = a + b + c;
+            dead[i] = (a == b && b == c);
+            e[i] = (a <= b && b <= c && !dead[i]) ? min(b - a, c - b) + 1 : 0LL;
+            lo = min(lo, s[i]);
+            if (dead[i]) cap = min(cap, s[i]);
+        }
+
+        ll low = lo;
+        ll high = min(cap, lo + k);
+        ll ans = low;
+
+        while (low <= high) {
+            ll mid = low + (high - low) / 2;
+            ll total = 0;
+            bool ok = true;
+
+            for (int i = 0; i < n; i++) {
+                if (s[i] >= mid) continue;
+                if (dead[i]) {
+                    ok = false;
+                    break;
+                }
+                total += (mid - s[i]) + 2 * e[i];
+                if (total > k) {
+                    ok = false;
+                    break;
+                }
+            }
+
+            if (ok) {
+                ans = mid;
+                low = mid + 1;
+            } else {
+                high = mid - 1;
+            }
+        }
+
+        cout << ans << "\n";
+    }
+
+    return 0;
+}
