@@ -1,0 +1,34 @@
+E. Repentance Is Already on the Way
+// https://codeforces.com/contest/2275/problem/E
+
+// APPROACH : Pehle pure double zig-zag loop ka cost calculate karte hain, fir har index par ek diagonal edge ko corresponding vertical edge se O(1) me replace karke running maximum store karte hain.
+// INTUITION : Saare valid paths (mixed se lekar pure zig-zag tak) full double-loop ka hi form hain jahan left to right bas ek diagonal hatkar vertical banti hai.
+
+#include <bits/stdc++.h>
+using namespace std;
+signed main() {
+    auto f = [](int x, int y) {
+        return 1 + (x == y);
+    };
+    int tt;
+    cin >> tt;
+    while (tt --> 0) {
+        int n;
+        cin >> n;
+        vector<int> a(n), b(n);
+        for (auto &x : a) cin >> x;
+        for (auto &x : b) cin >> x;
+        int current = f(a.back(), b.back());
+        for (int i = 0; i + 1 < n; i++) {
+            current += f(a[i + 1], b[i]);
+            current += f(a[i], b[i + 1]);
+        }
+        int answer = current;
+        for (int i = 0; i + 1 < n; i++) {
+            current -= f(a[i], b[i + 1]);
+            current += f(a[i], b[i]);
+            answer = max(answer, current);
+        }   
+        cout << answer << '\n';
+    }
+}
