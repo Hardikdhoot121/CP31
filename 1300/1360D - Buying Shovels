@@ -1,0 +1,39 @@
+1360D - Buying Shovels
+// EASY ONE BASED ON BINARY SEARCHING ... 
+// Approach: Collect all proper/improper factors of n in O(sqrt(n)) time, sort them, and use lower_bound to find the largest factor less than or equal to k. Dividing n by this factor gives the optimal result.
+// Intuition: The problem typically asks for adjustments or chunks based on factors where divisors dictate the step constraints. Finding all factors, sorting them, and choosing the boundary via binary search (lower_bound) ensures optimal scaling in logarithmic time per testcase after factor collection.
+
+#include<bits/stdc++.h>
+using namespace std;
+using ll = long long;
+
+int main(){
+    ios_base::sync_with_stdio(false);
+    cin.tie(NULL);
+
+    int t;
+    cin >> t;
+    while(t--){
+        ll n, k;
+        cin >> n >> k;
+        if(k >= n){ cout << 1 << endl; continue; }
+        
+        vector<ll> factors;
+        for(ll i = 1; i * i <= n; i++){
+            if(n % i == 0){
+                factors.push_back(i);
+                if(1LL * i * i != n){ factors.push_back(n / i); }
+            }
+        }
+        
+        sort(factors.begin(), factors.end());
+        ll idx = lower_bound(factors.begin(), factors.end(), k) - factors.begin();
+        
+        if(idx < factors.size() && factors[idx] == k){
+            cout << n / factors[idx] << endl;
+        } else {
+            cout << n / factors[idx - 1] << endl;
+        }
+    }
+    return 0;
+}
