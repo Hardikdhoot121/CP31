@@ -1,0 +1,38 @@
+// This problem similar lagta hai to the problem jo humnai cf par kara tha 7 oct div 3 wala but similar hai nahi becuase yaha apne pass n ki max range hai , LIKE WAHA APAN KO MAXIMIZE THE MIN KARNA THA BUT IDHAR APAN KO SAB MAI SAI K SUBTRACT KARKAI UNKO EQALIZED KARNA HAI ... 
+// GOOD ONE FROM LEETCODE DAILY ... 
+// binary search on difference karna padega idhar 
+// GOOD PROBLEM DEEP THINGKING PAR BASED THA NAD HUMNAI CONSTRRAIN KAI BASIS PAR BINARY SEARCH BYPASS KAR DIYA ... 
+class Solution {
+    using ll=long long;
+public:
+    long long minSumSquareDiff(vector<int>& nums1, vector<int>& nums2, int k1, int k2) {
+        int n=nums1.size();
+        // since nums1 1e5 tak jata hai and nums2 1e5 tak jata hai , so we can have max of 2e5+1 elements
+        vector<ll>d(100001,0);
+        ll total=0;
+        ll maxi=0;
+        for(int i=0;i<n;i++){
+            ll val=abs(nums1[i]-nums2[i]);
+            total+=1ll*val;
+            d[val]++;
+            maxi=max(maxi,val);
+        }
+        // now we have diff , nums 1 and nums 2 
+        ll total_ops=ll(k1+k2);
+        if(total_ops>=total){return 0;}
+        // now decreasing the max and min sum 
+        for(int i=maxi;i>0;i--){
+            ll move=min(total_ops,d[i]);
+            d[i]-=move;
+            total_ops-=move;
+            d[i-1]+=move;
+            if(total_ops==0){break;}
+        }
+        // now sare operations ho gaye hai and we have final elements in d 
+        ll ans=0;
+        for(int i=1;i<=maxi;i++){
+            ans+=1LL * i * d[i] * i;
+        }
+        return ll(ans);
+    }
+};
