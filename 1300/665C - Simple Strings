@@ -1,0 +1,25 @@
+665C - Simple Strings
+// EASY ONE ... JUST NEED TO GENERATE RANDOM SEQUENCE OF STRING AND STORE THE VALUE IN THE FREQUENCY VECTOR ... FOR EVEN FREQUENCY CHANGE THE DIGIT ... SO JUST TAKE 3-4 RANDOM SET OF STRINGS TO PREVENT COLLISION 
+// CODE 
+
+#include <bits/stdc++.h>
+using namespace std;
+int main() {
+	string s;
+	cin>>s;
+	vector<int>v(s.size(),1);
+	for(int i=1;i<s.size();i++){
+	    if(s[i]==s[i-1]){v[i]=v[i-1]+1;}
+	}
+	string res=s;
+	for(int i=1;i<(int)s.size();i++){
+	    if(v[i]%2==0){
+	        char next_char = (i + 1 < s.size()) ? s[i+1] : ' ';
+	        if(res[i-1]!='a' && next_char!='a'){res[i]='a';}
+	        else if(res[i-1]!='b' && next_char!='b'){res[i]='b';}
+	        else if(res[i-1]!='c' && next_char!='c'){res[i]='c';}
+	        else{res[i]='d';}
+	    }
+	}
+	cout<<res<<endl;
+}
