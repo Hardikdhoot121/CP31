@@ -1,0 +1,22 @@
+2276A - Perfect Sandwiches 
+// Approach: Derived from constraints where each sandwich requires at least 1 cheese and 1 sausage, with cheese strictly greater than sausage. This yields k <= b and k <= a - b. The maximum sandwiches possible are min(a - b, b).
+// Intuition: If cheese a is less than or equal to sausage b, it's impossible to satisfy the strict inequality for all sandwiches, so we output -1. Otherwise, the optimal maximum sandwiches count is min(a - b, b).
+
+#include <bits/stdc++.h>
+using namespace std;
+using ll = long long;
+
+int main() {
+    int t;
+    cin >> t;
+    while(t--) {
+        ll a, b;
+        cin >> a >> b;
+        if(a <= b) {
+            cout << -1 << endl;
+        } else {
+            cout << min(a - b, b) << endl;
+        }
+    }
+    return 0;
+}
