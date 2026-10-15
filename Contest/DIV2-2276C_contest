@@ -1,0 +1,66 @@
+DIV2-2276C_contest
+/*
+ * ==============================================================================
+ * Problem: C. Subarrays
+ * Language: C++
+ * 
+ * INTUITION:
+ * - A subarray sum from index l to r is divisible by k if pref[r] % k == pref[l-1] % k.
+ * - The length restriction requires the subarray length to be strictly greater than k 
+ *   (r - l + 1 > k), which simplifies to the boundary condition: l <= r - k - 1.
+ * 
+ * APPROACH:
+ * - Build a prefix sum array while taking modulo k. Use safe positive modulo 
+ *   ((val % k + k) % k) to avoid negative remainders in C++.
+ * - Instead of an O(n^2) nested loop, use a delayed frequency counter (sliding window) 
+ *   with a delay of (k + 1) to dynamically track and include valid past prefix remainders in O(n).
+ * 
+ * KEY LEARNINGS:
+ * - Prefix sum modulo matching is essential for divisibility-based subarray problems.
+ * - Delayed sliding windows efficiently handle strict length constraints by incremental state updates.
+ * ==============================================================================
+ */
+
+#include <bits/stdc++.h>
+using namespace std;
+using ll = long long;
+
+int main() {
+    // Optimize standard I/O operations for performance
+    ios_base::sync_with_stdio(false);
+    cin.tie(NULL);
+
+    int t;
+    cin >> t;
+    while(t--) {
+        int n, k;
+        cin >> n >> k;
+        vector<ll> a(n + 1);
+        vector<ll> pref(n + 1, 0);
+        pref[0] = 0;
+        
+        for(int i = 1; i <= n; i++){
+            cin >> a[i];
+            // Compute prefix sum with safe positive modulo k
+            pref[i] = (pref[i - 1] + a[i]) % k;
+            if(pref[i] < 0) pref[i] += k;
+        }
+
+        vector<ll> freq(k, 0);
+        ll ans = 0;
+        
+        // Sliding window with a delay of k + 1 to enforce length > k
+        for(int r = 1; r <= n; r++) {
+            ll left = r - k - 1;
+            // Activate the past index once it satisfies the minimum length criteria
+            if(left >= 0) {
+                freq[pref[left]]++;
+            }
+            // Accumulate matching counts for the current prefix remainder
+            ans += freq[pref[r]];
+        }
+        
+        cout << ans << "\n";
+    }
+    return 0;
+}
