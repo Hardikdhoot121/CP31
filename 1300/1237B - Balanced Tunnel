@@ -1,0 +1,30 @@
+1237B - Balanced Tunnel
+// EASY ONE BASED ON THE OBSERVATION ... 
+// intuition -> If a car exits before another car that entered before it, it must have overtaken it and gets fined.
+// approach -> Store exit positions, iterate through the entry order, and track the maximum exit position seen so far.
+// CODE 
+#include <bits/stdc++.h>
+using namespace std;
+int main(){
+int n;
+cin>>n;
+vector<int>a(n);
+for(int i=0;i<n;i++){cin>>a[i];}
+unordered_map<int,int>pos;
+for(int i=0;i<n;i++){
+int x;
+cin>>x;
+pos[x]=i;
+}
+int fined=0;
+int max_exit_pos=-1;
+for(int i=0;i<n;i++){
+int exit_pos=pos[a[i]];
+if(exit_pos<max_exit_pos){
+fined++;
+}else{
+max_exit_pos=exit_pos;
+}
+}
+cout<<fined<<endl;
+}
