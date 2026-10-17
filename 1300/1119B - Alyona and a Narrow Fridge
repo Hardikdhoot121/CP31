@@ -1,0 +1,36 @@
+1119B - Alyona and a Narrow Fridge
+// EASY ONE JUST NEED TO PERFORM BINARY SEARCH ON AVALIBLE BOTTLES TO USE
+// intuition -> Binary search or iterate on max bottles k; for k bottles, sort them descending and pair adjacent ones.
+// approach -> For a prefix of size k, sort descending, sum heights at even indices, check if total <= h.
+TC =>  O(n (log^2 n))
+// CODE 
+
+#include <bits/stdc++.h>
+using namespace std;
+bool check(int k,vector<long long>&a,long long h){
+vector<long long>temp(a.begin(),a.begin()+k);
+sort(temp.rbegin(),temp.rend());
+long long req=0;
+for(int i=0;i<k;i+=2){
+req+=temp[i];
+}
+return req<=h;
+}
+int main(){
+int n;
+long long h;
+cin>>n>>h;
+vector<long long>a(n);
+for(int i=0;i<n;i++){cin>>a[i];}
+int low=1,high=n,ans=0;
+while(low<=high){
+int mid=low+(high-low)/2;
+if(check(mid,a,h)){
+ans=mid;
+low=mid+1;
+}else{
+high=mid-1;
+}
+}
+cout<<ans<<endl;
+}
