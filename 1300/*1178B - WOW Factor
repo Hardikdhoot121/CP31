@@ -1,0 +1,53 @@
+1178B - WOW Factor
+// intuition -> Count pairs of 'vv' blocks before and after each 'o' to form "vvw", and multiply by the number of 'o's.
+// approach -> Parse 'v' segments into 'vv' counts and prefix/suffix sums, parse 'o' segments, and handle empty vector edge cases.
+
+// MEDIUM PROBLEM , TOOK ME 1 HOUR TO THINK UP ON => BUT LATER ON , IT WAS ALIGNING WITH THE APPROACH OF PREFIX AND SUFFIX MAINTAINANCE ... REQUIRED 4-5 CUSTOM TEST CASE TO DRY RUN AND COME UP WITH THIS APPROACH AND CODE AT ONCE ... 
+
+// CODE 
+#include <bits/stdc++.h>
+using namespace std;
+using ll=long long;
+int main() {
+	string s;
+	cin>>s;
+	int n=s.size();
+	vector<int>freq_w;
+	int cnt=0;
+	for(int i=0;i<n;i++){
+	    if(s[i]=='v'){cnt++;}
+	    else if(cnt!=0){freq_w.push_back(cnt-1);cnt=0;}
+	}
+	if(cnt!=0){freq_w.push_back(cnt-1);}
+	if(freq_w.empty()){cout<<0<<endl;return 0;}
+	cnt=0;
+	// prefix making 
+	vector<int>pref(freq_w.size());
+	vector<int>suff(freq_w.size());
+	pref[0]=freq_w[0];
+	for(int i=1;i<freq_w.size();i++){
+	    pref[i]=(freq_w[i]+pref[i-1]);
+	}
+	// suffix making
+	suff[freq_w.size()-1]=freq_w[freq_w.size()-1];
+	for(int i=freq_w.size()-2;i>=0;i--){
+	    suff[i]=(freq_w[i]+suff[i+1]);
+	}
+	// now O count => o ki dusri occurance sai matlab hai apan ko toh ... 
+	vector<int>freq_o;
+	int idx=0;
+	while(idx<n && s[idx]=='o'){idx++;}
+	for(int i=idx;i<n;i++){
+	    if(s[i]=='o'){cnt++;}
+	    else if(cnt!=0){
+	        freq_o.push_back(cnt);cnt=0;
+	    }
+	}
+	if(cnt!=0){freq_o.push_back(cnt);}
+	cnt=0;
+	ll ans=0;
+	for(int i=0;i<(int)freq_w.size()-1 && i<(int)freq_o.size();i++){
+	    ans+=1ll*pref[i]*suff[i+1]*freq_o[i];
+	}
+	cout<<ans<<endl;
+}
