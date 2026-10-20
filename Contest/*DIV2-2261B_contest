@@ -1,0 +1,40 @@
+// *2261B. What's the Capital of France?
+// GOOD PROBLEM ON XOR AND OR OPERATION AND OBSERVATION + MATHEMATICS + BITMASKING 
+
+// intuition -> Find maximum delicacy by taking bitwise OR of maximum element with bit-masked XOR values for each element.
+// approach -> Find max element (maxi), then for each element compute (maxi ^ v[i]), get total bits needed, and update max OR result.
+// CODE =>
+#include <bits/stdc++.h>
+using namespace std;
+using ll=long long;
+
+int f(int num){
+    int cnt=0;
+    while(num!=0){
+        num/=2;
+        cnt++;
+    }
+    return cnt;
+}
+
+int main() {
+int t;
+cin>>t;
+while(t--){
+    int n;
+    cin>>n;
+    vector<int>v(n);
+    for(int i=0;i<n;i++){ 
+        cin>>v[i];
+    }
+    int maxi=*max_element(v.begin(),v.end());
+    int res=maxi;
+    for(int i=0;i<n;i++){
+        int xor_num=(maxi^v[i]);
+        int total_bits=f(xor_num);
+        res=max(res,maxi|(1<<(total_bits))-1);
+    }
+    cout<<res<<endl;
+}
+return 0;
+}
