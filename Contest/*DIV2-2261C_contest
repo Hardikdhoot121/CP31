@@ -1,0 +1,28 @@
+DIV2-2261C - I Know About a Million Things 
+// MF QUESTION .. APPEARS TO BE EASY BUT PURELY BASED ON THE OBSERVATION ... TRY TO WRITE TEST CASES and observe carefully GOOD ONE ... 
+// CODE 
+
+#include <bits/stdc++.h>
+using namespace std;
+using ll=long long;
+
+int main() {
+	int t;
+	cin>>t;
+	while(t--){
+	    int n;
+	    cin>>n;
+	    vector<int>v(n);
+	    ll total=0;
+	    int e=0;
+	    for(int i=0;i<n;i++){ 
+	        cin>>v[i];
+	        total+=1LL*v[i];
+	        if(v[i]%2==0){e++;}
+	    }
+	    if(total%2==0){cout<<"Moggity"<<endl;continue;}
+	    if((e==1 && n==2) || (e==0 && n==3)){cout<<"Larpity"<<endl;}
+	    else{cout<<"Moggity"<<endl;}
+	}
+return 0;
+}
