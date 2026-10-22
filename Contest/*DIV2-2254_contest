@@ -1,0 +1,42 @@
+* https://codeforces.com/contest/2254/problem/C2
+// GOOD ONE ... IF YOU COULD CRACK EASY ONE , THIS IS LIKE CAKEWALK 
+// intuition -> Operations shift 1s by 2 positions (cost = abs(idx_a - idx_b) / 2). Total moves can exceed int bounds.
+// approach -> Separate 1s indices by parity, match them greedily, and accumulate moves using long long for res.
+// CODE =>
+#include <bits/stdc++.h>
+using namespace std;
+using ll=long long;
+int main() {
+    int t;
+    cin>>t;
+    while(t--){
+        int n;
+        cin>>n;
+        string a,b;
+        cin>>a>>b;
+        vector<int>a1Even;
+        vector<int>b1Even;
+        vector<int>a1Odd;
+        vector<int>b1Odd;
+        for(int i=0;i<n;i++){
+            if(i%2==0){
+                if(a[i]=='1'){a1Even.push_back(i);}
+                if(b[i]=='1'){b1Even.push_back(i);}
+            }
+            else{
+                if(a[i]=='1') a1Odd.push_back(i);
+                if(b[i]=='1') b1Odd.push_back(i);                
+            }
+        }
+        ll res=0; 
+        if(a1Even.size()!=b1Even.size() || a1Odd.size()!=b1Odd.size()){cout<<-1<<endl;continue;}
+        for(int i=0;i<a1Even.size();i++){
+            res+=abs(a1Even[i]-b1Even[i])/2;
+        }
+        for(int i=0;i<a1Odd.size();i++){
+            res+=abs(a1Odd[i]-b1Odd[i])/2;
+        }
+        cout<<res<<endl;
+    }
+    return 0;
+}
