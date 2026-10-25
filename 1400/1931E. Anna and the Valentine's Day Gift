@@ -1,0 +1,41 @@
+// 1931E. Anna and the Valentine's Day Gift
+// EASY ONE , JUST NEED A BIT OF OBSERVATION AND DIGIT COUNTING 
+// since both plays optimally therefore we need to assign max zeroes first to anna then sasha will try to protect 2nd max zero element and this will continue till every string is visited 
+
+// CODE 
+#include <bits/stdc++.h>
+using namespace std;
+using ll = long long;
+int main() {
+    int t;
+    cin >> t;
+    while (t--) {
+        int n, m;
+        cin >> n >> m;
+        ll digits = 0;
+        vector<int> zeroes(n, 0);
+
+        for (int i = 0; i < n; i++) {
+            ll x;
+            cin >> x;
+            string s = to_string(x);
+            digits += s.size();
+
+            int cnt = 0;
+            for (int j = (int)s.size() - 1; j >= 0 && s[j] == '0'; j--) {
+                cnt++;
+            }
+            zeroes[i] = cnt;
+        }
+
+        sort(zeroes.begin(), zeroes.end(), greater<int>());
+
+        for (int i = 0; i < n; i += 2) {
+            digits -= zeroes[i];
+        }
+
+        if (digits > m) cout << "Sasha" << endl;
+        else cout << "Anna" << endl;
+    }
+    return 0;
+}
