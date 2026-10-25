@@ -1,0 +1,215 @@
+// COMPLETE PROBLEM => https://codeforces.com/contest/1915/problem/F
+// ***1915F. GREETINGS  
+// HARD ONE -> NEW CONCEPT OF SEG TREES + COORDINATE COMPRESSION + ( RANGE + UPDATE ) ON SAME QUERY LEARNED 
+
+// ==============================================================================================
+// PROBLEM: Codeforces 1915F - Greetings
+// This is a nice question that can be solved using 3 primary ways:
+//
+// Approach 1: Using in-built PBDS (Policy-Based Data Structure: ordered_set)
+//             - An online order-statistics tree approach. We will not discuss this here.
+//
+// Approach 2: Using Merge Sort (Counting Inversions - Divide & Conquer)
+// Approach 3: Using Segment Tree (Coordinate Compression + Dynamic Range Frequency Query)
+// ==============================================================================================
+
+
+// ==============================================================================================
+// APPROACH 2: USING MERGE SORT
+// ==============================================================================================
+// INTUITION:
+// 1. Both people move rightwards at speed 1, so the relative distance between moving people is constant.
+//    Person i can only meet Person j if Person j stops first at b_j and Person i catches up later.
+// 2. This creates the strict containment condition: a_i < a_j AND b_i > b_j.
+// 3. Whenever a 2D problem demands two simultaneous inequalities (X_i < X_j and Y_i > Y_j), sort by X
+//    first to kill the first condition. The problem directly reduces to finding inversions on Y.
+//
+// IDEA:
+// 1. Store intervals as pairs (a_i, b_i) and sort them strictly ascending by starting point a_i.
+//    Now, for any pair of indices i < j, the condition a_i < a_j is automatically guaranteed.
+// 2. Extract all endpoint coordinates into an array b[] of size n.
+// 3. Counting pairs where i < j and b[i] > b[j] is the textbook "Inversion Count" problem.
+// 4. In Merge Sort, when merging two sorted halves [low..mid] and [mid+1..high]:
+//    If b[left] > b[right], then because the left half is already sorted, every element from
+//    index 'left' to 'mid' is strictly greater than b[right].
+// 5. We directly add (mid - left + 1) to our inversion count in O(1) time instead of scanning linearly,
+//    giving an overall optimal time complexity of O(n log n).
+// ==============================================================================================
+
+#include <bits/stdc++.h>
+using namespace std;
+using ll = long long;
+
+// Merge step that counts cross-inversions between sorted left and right halves
+ll mergeAndCount(vector<int> &arr, int low, int mid, int high) {
+    vector<int> temp;
+    int left = low;
+    int right = mid + 1;
+    ll count = 0;
+
+    while (left <= mid && right <= high) {
+        if (arr[left] <= arr[right]) {
+            temp.push_back(arr[left++]);
+        } else {
+            // arr[left] > arr[right]: all remaining elements in left half form inversions with arr[right]
+            count += (mid - left + 1);
+            temp.push_back(arr[right++]);
+        }
+    }
+
+    while (left <= mid) temp.push_back(arr[left++]);
+    while (right <= high) temp.push_back(arr[right++]);
+
+    for (int i = low; i <= high; i++) {
+        arr[i] = temp[i - low];
+    }
+
+    return count;
+}
+
+// Recursive divide-and-conquer function
+ll mergeSort(vector<int> &arr, int low, int high) {
+    ll count = 0;
+    if (low >= high) return count;
+
+    int mid = low + (high - low) / 2;
+    count += mergeSort(arr, low, mid);
+    count += mergeSort(arr, mid + 1, high);
+    count += mergeAndCount(arr, low, mid, high);
+
+    return count;
+}
+
+void solveWithMergeSort() {
+    int n;
+    cin >> n;
+
+    vector<pair<int, int>> intervals(n);
+    for (int i = 0; i < n; i++) {
+        cin >> intervals[i].first >> intervals[i].second;
+    }
+
+    // Step 1: Sort by starting coordinate a_i
+    sort(intervals.begin(), intervals.end());
+
+    // Step 2: Extract ending coordinates b_i
+    vector<int> b(n);
+    for (int i = 0; i < n; i++) {
+        b[i] = intervals[i].second;
+    }
+
+    // Step 3: Count inversions on b
+    ll totalGreetings = mergeSort(b, 0, n - 1);
+    cout << totalGreetings << "\n";
+}
+
+
+// ==============================================================================================
+// APPROACH 3: USING SEGMENT TREE
+// ==============================================================================================
+// INTUITION:
+// 1. Think of this as an online frequency counter. As we iterate left-to-right through people
+//    (already sorted by a_i), every person we have already visited has a smaller starting point (a_i < a_j).
+// 2. From the current person j's perspective, we need to know: "How many previously seen people had
+//    their destination b_i strictly greater than my destination b_j?"
+// 3. This is a dynamic range query: Sum of frequencies of elements in range [b_j + 1, MAX_VAL].
+//    Because points are continuously inserted and queried in a live stream, a Segment Tree replaces
+//    the O(n) inner loop with an O(log n) Range Sum Query and Point Update.
+//
+// IDEA:
+// 1. Coordinate Compression is mandatory: b_i values can reach 10^9, which cannot be indexed in an
+//    array due to 256 MB memory limits. We sort all unique b_i and assign them ranks 1 to M (M <= n).
+//    The relative ordering is preserved: b_i > b_j if and only if rank(b_i) > rank(b_j).
+// 2. Build a Segment Tree over the compressed rank domain [1..M] where leaf node 'r' stores the
+//    frequency of the element with rank 'r' seen so far. Initially, all frequencies are 0.
+// 3. Sort the original intervals by starting point a_i ascending and iterate forward from j = 0 to n - 1.
+// 4. For the current interval's endpoint b_j, find its 1-based rank using lower_bound.
+// 5. Query the Segment Tree for the sum in the range [rank + 1, M]. This directly counts how many
+//    previously processed people had a strictly larger endpoint.
+// 6. Update the Segment Tree at position 'rank' with +1, marking this person as available for future queries.
+// ==============================================================================================
+
+const int MAXN = 200005;
+ll treeSeg[4 * MAXN];
+
+// Point Update: Add 'val' to the frequency at index 'idx'
+void updateSegTree(int node, int start, int end, int idx, int val) {
+    if (start == end) {
+        treeSeg[node] += val;
+        return;
+    }
+    int mid = start + (end - start) / 2;
+    if (idx <= mid) {
+        updateSegTree(2 * node, start, mid, idx, val);
+    } else {
+        updateSegTree(2 * node + 1, mid + 1, end, idx, val);
+    }
+    treeSeg[node] = treeSeg[2 * node] + treeSeg[2 * node + 1];
+}
+
+// Range Sum Query: Query the sum of frequencies in range [l, r]
+ll querySegTree(int node, int start, int end, int l, int r) {
+    if (r < start || end < l) return 0;
+    if (l <= start && end <= r) return treeSeg[node];
+    int mid = start + (end - start) / 2;
+    return querySegTree(2 * node, start, mid, l, r) + querySegTree(2 * node + 1, mid + 1, end, l, r);
+}
+
+void solveWithSegmentTree() {
+    int n;
+    cin >> n;
+
+    vector<pair<int, int>> intervals(n);
+    vector<int> all_b(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> intervals[i].first >> intervals[i].second;
+        all_b[i] = intervals[i].second;
+    }
+
+    // Coordinate Compression on endpoints
+    sort(all_b.begin(), all_b.end());
+    all_b.erase(unique(all_b.begin(), all_b.end()), all_b.end());
+    int M = all_b.size();
+
+    // Reset segment tree up to 4 * M nodes for the current testcase
+    fill(treeSeg, treeSeg + 4 * (M + 1), 0);
+
+    // Sort intervals by starting position a_i ascending
+    sort(intervals.begin(), intervals.end());
+
+    ll totalGreetings = 0;
+
+    // Iterate through people from left to right (0 to n - 1)
+    for (int j = 0; j < n; j++) {
+        int current_b = intervals[j].second;
+
+        // Find compressed rank in range [1, M]
+        int rank = lower_bound(all_b.begin(), all_b.end(), current_b) - all_b.begin() + 1;
+
+        // Query how many already-processed endpoints fall in range [rank + 1, M] (strictly larger than current_b)
+        if (rank < M) {
+            totalGreetings += querySegTree(1, 1, M, rank + 1, M);
+        }
+
+        // Insert current endpoint rank into the Segment Tree
+        updateSegTree(1, 1, M, rank, 1);
+    }
+
+    cout << totalGreetings << "\n";
+}
+
+int main() {
+    ios_base::sync_with_stdio(false);
+    cin.tie(NULL);
+
+    int t;
+    cin >> t;
+    while (t--) {
+        // Toggle between approaches as needed:
+        solveWithSegmentTree();
+        // solveWithMergeSort();
+    }
+
+    return 0;
+}
