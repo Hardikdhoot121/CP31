@@ -1,0 +1,39 @@
+// 2272A - Maximize One MEX
+// MEDIUM QUESTION ... GOOD ONE COMPLETELY BASED ON THE MEX AND THE OBSERVATION  
+// EDITORIAL APPROACH => 
+// According to the definition of mex , it is obvious that fi≤fi+1 => so f1 f2 f3 ... fn 
+// we need to maximize the f n-k+1 th element => SO WE HAVE TO SWAP ANY TWO VALUE SO THAT THIS F n-k+1 could be maximized =>  i.e., maximizing mex(a1,a2,…,an−k+1)
+// Then swapping two numbers that are both located in range1=[1,n−k+1], or both located in range2=(n−k+1,n], will not change the value of v
+// REFER TO THE FULL EDITORIAL => AMAZING QUESTION ... https://codeforces.com/blog/entry/158188
+
+
+// COULD REFER TO AFTER CONTEST DISCUSSION => https://chat.deepseek.com/share/i06ats5ybn8ero85et
+
+// CODE  {EDITORIAL CODE IS CLEAN ONE}
+#include <bits/stdc++.h>
+using namespace std;
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    int t;
+    cin >> t;
+    while (t--) {
+        int n, k;
+        cin >> n >> k;
+        vector<int> a(n);
+        for (int i = 0; i < n; i++) cin >> a[i];
+
+        if (k == 1) {
+            cout << -1 << '\n';
+        } else {
+            auto x = max_element(a.begin(), a.begin() + n - k + 1) - a.begin();
+            auto y = min_element(a.begin() + n - k + 1, a.end()) - a.begin();
+            if (a[x] > a[y]) {
+                cout << x + 1 << ' ' << y + 1 << '\n';
+            } else {
+                cout << -1 << '\n';
+            }
+        }
+    }
+    return 0;
+}
