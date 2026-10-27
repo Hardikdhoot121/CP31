@@ -1,0 +1,46 @@
+// **1919C - Grouping Increases
+// good problem , require good understanding and test case manipulation => two pointer + greedy 
+
+#include <bits/stdc++.h>
+using namespace std;
+using ll = long long;
+
+// intuiiotn: Array ko do independent sequences me todna hai aur penalty minimize karni hai, 
+// jiske liye dono sequences ke aakhri elements (tails) ko track karna zaroori hai.
+// approahc: Har element ko greedily wahan daalo jahan wo bina penalty ke fit ho jaye, 
+// warna dono me se chhote tail wale par daal kar penalty (+1) badha do.
+// onccpet to carry: Jab bhi do buckets me data divide karna ho, state me poori array rakhne ke bajaye 
+// sirf unke current boundaries/tails ko maintain karna O(1) space me solution deta hai.
+
+int main() {
+    int t;
+    cin >> t;
+    while (t--) {
+        int n;
+        cin >> n;
+        int a[n];
+        for (int i = 0; i < n; i++) {
+            cin >> a[i];
+        }
+
+        int ans = 0;
+        int x = INT_MAX, y = INT_MAX;
+
+        for (int i = 0; i < n; i++) {
+            if (x > y) {
+                swap(x, y);
+            }
+            if (a[i] <= x) {
+                x = a[i];
+            } else if (a[i] <= y) {
+                y = a[i];
+            } else {
+                x = a[i];
+                ans++;
+            }
+        }
+
+        cout << ans << endl;
+    }
+    return 0;
+}
