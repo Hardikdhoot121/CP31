@@ -1,0 +1,78 @@
+// 1130C - Yet Another Black Cell Problem
+// BRILLANT QUESTION ... EASY TO UNDERSTAND BUT HARD TO CODE 
+
+// FIRST THING IS TO UNDERSTAND THE QUESTION PROPERLY. WE DO NOT NEED TO MAXIMIZE
+// THE DISTANCE BETWEEN EVERY GAP. WE NEED TO MAXIMIZE THE DISTANCE BETWEEN TWO
+// DISTINCT ELEMENTS IN A PAIR — I.E., WHEN INSERTING CELLS, WE WANT THE PAIRS TO
+// HAVE MAXIMUM POSSIBLE DISTANCE.
+
+// Initially thought of a greedy approach: if a gap needs at most k distance, say
+// a gap of size 50 or 60, then how many elements must be inserted? But since the
+// constraints are too large, it is possible that two elements have a very large
+// gap. Then we would have to run k from 0 to max_gap, and for each k check whether
+// the corresponding required insertions are <= the given input value x. If not,
+// increase k; otherwise decrease it. In brute force we might have to travel up to
+// 1e9 values, so it is better to use BINARY SEARCH over the answer range.
+
+// Binary search is correct because feasibility is monotonic: if k is feasible,
+// then k+1 is also feasible. And check(k) exactly counts the isolated cells and
+// covers them greedily (which is proven optimal).
+
+#include <bits/stdc++.h>
+using namespace std;
+using ll = long long;
+
+// Initial thought was to use the greedy gap-counting and sorting approach, but it
+// makes no sense. If, for example, any one gap is too large, then dividing it
+// would be non-uniform, and in that case greedy could fail. It could even fail in
+// TC-3 of the provided examples.
+// Because of the gaps ... to check.
+
+
+// we are concluding gaps like ... current element sai ek peech and ek aage min gap apan kitna la sakte hai ... 
+
+// CODE ... ;
+
+int x, n;
+
+bool check(ll k, vector<ll>& arr) {
+    vector<ll> sep;
+    for (int i = 0; i < n; i++) {
+        bool nb = false;
+        if (i > 0 && arr[i] - arr[i - 1] <= k) nb = true;
+        if (i + 1 < n && arr[i + 1] - arr[i] <= k) nb = true;
+        if (!nb) sep.push_back(arr[i]);
+    }
+    int used = 0, j = 0;
+    while (j < (int)sep.size()) {
+        ll center = sep[j] + k;
+        used++;
+        while (j < (int)sep.size() && sep[j] <= center + k) j++;
+    }
+    return used <= x;
+}
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    int t;
+    cin >> t;
+    while (t--) {
+        cin >> n >> x;
+        vector<ll> v(n);
+        for (int i = 0; i < n; i++) { cin >> v[i]; }
+
+        // The maximum possible answer can only go up to the maximum gap.
+        ll hi = 0;
+        for (int i = 1; i < n; i++) { hi = max(hi, v[i] - v[i - 1]); }
+
+        ll lo = 1, ans = hi;
+        while (lo <= hi) {
+            ll mid = (lo + hi) / 2;
+            if (check(mid, v)) { ans = mid; hi = mid - 1; }
+            else lo = mid + 1;
+        }
+        cout << ans << "\n";
+    }
+    return 0;
+}
