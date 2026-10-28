@@ -1,0 +1,60 @@
+**1907D - Jumping Through Segments
+// THIS IS GOOD ONE , BECAUSE HERE FIGURING OUT BS COULD BE LITTLE TIME TAKING , BUT BS ON RANGE IS INSANE ... 
+// New concept learned -> Binary search on answer and range reduction.
+// The feasible range shrinks at each segment based on the maximum jump distance k.
+
+// Approach -> Binary search for the minimum possible k.
+// For each segment [l, r], expand the reachable range by k on both sides,
+// then intersect it with [l, r]. If the range becomes empty, k is invalid.
+
+// CODE 
+// GOOD QUESION BASED ON THE BINARY SEARCH ON RANGE OF ELEMENT ... INTERVIEW FAVOURITE 
+
+#include <bits/stdc++.h>
+using namespace std;
+using ll=long long;
+bool check(ll k, vector<pair<ll,ll>>&v){
+    ll lk=0;
+    ll rk=k;
+    int n=v.size();
+    for(int i=0;i<n;i++){
+        if(lk>v[i].second || v[i].first>rk){return false;}
+        if(v[i].second<=rk){rk=v[i].second;}
+        if(lk<v[i].first){lk=v[i].first;}
+        // now increament 
+        lk-=k;
+        rk+=k;
+    }
+    return true;
+}
+
+int main() {
+	int t;
+	cin>>t;
+	while(t--){
+	    int n;
+	    cin>>n;
+	    vector<pair<ll,ll>>v(n);
+	    ll hi=0;
+	    for(int i=0;i<n;i++){
+	        ll a,b;
+	        cin>>a>>b;
+	        v[i]={a,b};
+	        hi=max(hi,b);
+	    }
+	    ll ans=hi; 
+	    ll lo=v[0].first;
+	    while(hi>=lo){
+	        int mid=lo+(hi-lo)/2;
+	        if(check(mid,v)){
+	            ans=mid;
+	            hi=mid-1;
+	        }
+	        else{
+	            lo=mid+1;
+	        }
+	    }
+        cout<<ans<<endl;
+	}
+	return 0;
+}
