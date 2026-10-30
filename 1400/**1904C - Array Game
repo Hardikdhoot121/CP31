@@ -1,0 +1,136 @@
+1904C - Array Game
+/*
+=========================================================
+CONCEPTS:
+=========================================================
+
+1. STL LOWER_BOUND:
+   - lower_bound(first, last, x) finds the first element >= x.
+   - For random-access iterators (vector/array):
+       O(log n)
+   - For bidirectional iterators (set/map):
+       O(n) total iterator movement in the generic algorithm.
+
+2. SET LOWER_BOUND:
+   - st.lower_bound(x) uses the container's internal ordered
+     search structure.
+   - Commonly implemented using a Red-Black Tree.
+   - Search complexity: O(log m).
+   - Red-Black Trees are self-balancing BSTs.
+
+3. ITERATOR CATEGORIES:
+   - Vector: Random Access Iterator.
+   - Set: Bidirectional Iterator.
+   - Vector can jump using it + k.
+   - Set must traverse using ++it / --it.
+
+4. MEMORY LAYOUT:
+   - Vector: Contiguous memory, excellent cache locality.
+   - Set: Node-based structure, pointer-based traversal.
+   - This affects practical performance too.
+
+=========================================================
+APPROACH:
+=========================================================
+
+1. k >= 3:
+   - Answer is always 0.
+   - We can construct three operations to make an element zero.
+
+2. k == 1:
+   - Generate all pairwise absolute differences.
+   - The answer is the minimum among original elements
+     and all pairwise differences.
+
+3. k == 2:
+   - First generate all pairwise differences and store them
+     in a set.
+   - For each original element v[i], find the closest
+     pairwise difference to it.
+   - Check both:
+         a) lower_bound: smallest difference >= v[i].
+         b) predecessor: largest difference < v[i].
+   - Update mini using the absolute difference.
+   - This gives the best possible answer after two operations.
+
+=========================================================
+TIME COMPLEXITY:
+=========================================================
+
+Let:
+   n = number of array elements
+   m = number of distinct pairwise differences
+   m <= n*(n-1)/2 = O(n^2)
+
+1. Input:
+   O(n)
+
+2. Generating pairwise differences:
+   O(n^2) pairs.
+   Each set insertion: O(log m).
+   Total: O(n^2 log n).
+
+3. k == 1:
+   O(n^2 log n) total.
+
+4. k == 2:
+   n calls to set::lower_bound: O(n log m).
+   Each predecessor check: O(1).
+   Total: O(n^2 log n).
+
+5. k >= 3:
+   O(n) for reading input.
+
+OVERALL WORST-CASE TIME:
+   O(n^2 log n)
+
+SPACE COMPLEXITY:
+   O(n + m) = O(n^2).
+
+IMPORTANT:
+   Replacing generic lower_bound(st.begin(), st.end(), x)
+   with st.lower_bound(x) avoids the O(n^3) worst-case
+   behavior of the original implementation.
+
+=========================================================
+*/
+
+// CODE 
+
+#include <bits/stdc++.h>
+using namespace std;
+using ll=long long;
+int main() {
+	int t;
+	cin>>t;
+	while(t--){
+	    ll n,k;
+	    cin>>n>>k;
+	    ll mini=LLONG_MAX;
+	    vector<ll>v(n);
+	    for(int i=0;i<n;i++){
+	        cin>>v[i];
+	        mini=min(mini,v[i]);
+	    }
+	    if(k>=3){cout<<0<<endl;continue;}
+	    else{
+	        set<ll>st;
+	        for(int i=0;i<n;i++){
+	            for(int j=i+1;j<n;j++){
+	                st.insert(abs(v[j]-v[i]));
+	                mini=min(mini,abs(v[j]-v[i]));
+	            }
+	        }
+	        if(k==1){cout<<mini<<endl;continue;}
+	        else{// for k=2
+	           for(int i=0;i<n;i++){
+	               auto it=st.lower_bound(v[i]);
+	               if(it!=st.end()){mini=min(mini,abs(*it-v[i]));}
+	               if(it!=st.begin()){--it;mini=min(mini,abs(*it-v[i]));}
+	           }
+	           cout<<mini<<endl;continue;
+	        }
+	    }
+	}
+
+}
