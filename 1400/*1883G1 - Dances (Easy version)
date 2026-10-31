@@ -1,0 +1,116 @@
+// *1883G1 - Dances (Easy version)
+// EASY ONE , BUT LANGUAGES WAS BIT TRICKY 
+// The only catch in this question was the language. We just need to understand that whatever is given is exactly what it is, except that the starting element will always be 1—otherwise, it behaves exactly like a standard (ai) vector
+// CONCEPTS LEARNED => 
+
+// ============================================================
+// NOTES: iterators, *it / it->first / it->second, upper_bound
+// ============================================================
+
+// ------------------------------------------------------------
+// 1) *it vs it->first vs it->second  —  ONE RULE
+// ------------------------------------------------------------
+// it->first / it->second work ONLY when *it is a pair or struct.
+//
+//   vector<int>, set<ll>, multiset<ll>
+//       *it        -> the value itself (ll)
+//       it->first  -> ❌ compile error (no member on ll)
+//       it->second -> ❌ compile error
+//       use: *it
+//
+//   vector<pair>, map, multimap
+//       *it        -> pair<..., ...>
+//       it->first  -> key
+//       it->second -> value / frequency
+//       (*it).first == it->first   (same thing)
+//
+// Table:
+//   vector<int>       | *it = int              | use *it
+//   vector<pair>      | *it = pair             | it->first, it->second
+//   map<ll,int>       | *it = pair<const ll,int>| it->first(key), it->second(freq)
+//   set<ll>           | *it = ll               | use *it
+//   multiset<ll>      | *it = ll               | use *it
+//   multimap<ll,int>  | *it = pair<const ll,int>| it->first, it->second
+//   unordered_map     | *it = pair             | it->first, it->second
+//                      (but NO member upper_bound — unordered)
+//
+// C++17 shortcut:  auto [key, val] = *it;
+
+// ------------------------------------------------------------
+// 2) upper_bound — TWO DIFFERENT THINGS
+// ------------------------------------------------------------
+// (a) MEMBER:  m.upper_bound(x)
+//     - exists ONLY on ordered containers:
+//         map, set, multimap, multiset
+//     - uses internal RED-BLACK TREE  ->  O(log n)
+//     - argument = key only
+//     - NOT available on unordered_map / unordered_set / vector
+//
+// (b) FREE:    upper_bound(v.begin(), v.end(), x)
+//     - works on any SORTED range (vector, array, set, map...)
+//     - O(log n) on random-access iterators (vector, array) ✅
+//     - O(n) on map/set  ❌  (iterators are not random-access)
+//     - on map: comparing pair vs x is WRONG (pair comparison)
+//
+// Rule of thumb:
+//   ordered container (map/set/multimap/multiset) -> member upper_bound
+//   vector/array                                  -> free upper_bound
+//
+// ------------------------------------------------------------
+// 3) WHY member upper_bound exists on map/set
+// ------------------------------------------------------------
+// map/set/multimap/multiset are SORTED because of internal
+// red-black tree. That ordering is exactly what gives them
+// member upper_bound / lower_bound in O(log n).
+// unordered_* have no order  ->  no member upper_bound.
+
+// ------------------------------------------------------------
+// 4) CF 1883G1 — correct usage (your map approach)
+// ------------------------------------------------------------
+// For each sorted a[i], take just-greater b via upper_bound,
+// decrement freq, erase when 0.  answer = n - matches.
+//
+//   auto it = freq.upper_bound(a[i]);   // member -> O(log n), key
+//   if (it == freq.end()) continue;
+//   matches++;
+//   if (--(it->second) == 0) freq.erase(it);
+//
+// Simpler with multiset<ll> (no freq bookkeeping, *it = value):
+//   auto it = sb.upper_bound(x);        // member -> O(log n)
+//   if (it != sb.end()) { sb.erase(it); matches++; }
+//
+// ------------------------------------------------------------
+// 5) ONE-LINE MEMORY HOOK
+// ------------------------------------------------------------
+// "it->first/second needs a pair; set/multiset use *it.
+//  Member upper_bound = O(log n) on ordered containers (RB-tree);
+//  free upper_bound = O(log n) only on vector/array, O(n) on map/set."
+// ============================================================
+
+#include <bits/stdc++.h>
+using namespace std;
+using ll=long long;
+int main() {
+	int t;
+	cin>>t;
+	while(t--){
+	    ll n,m;
+	    cin>>n>>m;
+	    map<ll,int>freq;
+	    vector<ll>v(n);
+	    v[0]=1;
+	    for(int i=1;i<n;i++){cin>>v[i];}
+	    for(int i=0;i<n;i++){ll x;cin>>x;freq[x]++;}
+	    sort(v.begin(),v.end());
+	    int correct=0;
+	    for(int i=0;i<n;i++){// In case of vector deque upper_bound gives us iterator while in the case of mp/set it gives up object which pointer the pair 
+	        auto it=freq.upper_bound(v[i]);
+            if(it==freq.end()) continue;
+            correct++;
+            it->second--;
+            if(it->second==0){freq.erase(it);}
+	    }
+	    cout<<n-correct<<endl;
+	}
+    return 0;
+}
