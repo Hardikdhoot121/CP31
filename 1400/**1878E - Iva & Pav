@@ -1,0 +1,57 @@
+//  **1878E - Iva & Pav
+// MEDIUM QUESTION ... Thinking about binary searching is easy but comming up with its pref sum solution is little bit tricky 
+
+// THIS IS A GOOD QUESTION. THINKING BINARY SEARCH IS VALID SINCE DOING AND OPERATIONS MAKES THE NEXT ELEMENT OBTAINED EITHER LOWER OR EQUAL TO THE CURRENT ELEMENT.
+// BUT ONE PROBLEM IS THAT IF WE SHRINK THE RANGE AND SEARCH FROM ANY l' TO r' INSIDE THE l-r RANGE, OUR ELEMENT WILL BE SMALLER THAN DESIRED.
+// SINCE WE ARE TALKING ABOUT QUERIES AND THE DECREASING NATURE OF l' AND r', THIS GIVES A HINT ABOUT PREFIX SUM.
+// PREFIX SUM ARRAY TO STORE THE BITWISE COUNT OF SET BITS AT EVERY BIT POSITION.
+
+#include <bits/stdc++.h>
+using namespace std;
+using ll=long long;
+
+int check(int l,int r,vector<vector<int>>&pref){
+    int ans=0;
+    for(int i=0;i<32;i++){
+        if(pref[r+1][i]-pref[l][i]==r-l+1){ans|=(1LL<<i);}
+    }
+    return ans;
+}
+
+int main(){
+    int t;
+    cin>>t;
+    while(t--){
+        int n;
+        cin>>n;
+        vector<int>v(n);
+        for(int i=0;i<n;i++){cin>>v[i];}
+        vector<vector<int>>pref(n+1,vector<int>(32,0)); // position,bit ... starting with an empty bit position at first number
+        for(int i=0;i<32;i++){pref[0][i]=0;} // marking the first element 00000 ka index as 0
+        for(int i=0;i<32;i++){
+            for(int j=1;j<=n;j++){
+                if((1LL<<i)&v[j-1])pref[j][i]=pref[j-1][i]+1;
+                else{pref[j][i]=pref[j-1][i];}
+            }
+        }
+        int q;
+        cin>>q;
+        while(q--){
+            int l,k;
+            cin>>l>>k;
+            l--;// zero based indexing
+            // now binary search
+            int lo=l;
+            int hi=n-1;
+            int ans=-1;
+            while(lo<=hi){
+                int mid=lo+(hi-lo)/2;
+                if(check(l,mid,pref)>=k){ans=mid;lo=mid+1;}
+                else{hi=mid-1;}
+            }
+            if(ans==-1){cout<<-1<<" ";}
+            else{cout<<ans+1<<" ";}// 1 based index answer
+        }
+        cout<<endl;
+    }
+}
