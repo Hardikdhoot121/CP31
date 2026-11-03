@@ -1,0 +1,60 @@
+// **1837D - Bracket Coloring
+// HARD ONE => IMPLEMENTATION BASED QUESTION -> TOUGH ONE TO GUESS ITS PATTENR AND writing code was even more tricky... 
+// from the test cases and the WA it is hint that answer is alwasy either -1 , 1 or 2 none of the other things are possible nad 2 is only possible if there is refersed RBS otherwise it will always be 1. 
+
+// Approach -> Split the string into segments whenever balance becomes 0. Each segment is either a regular bracket sequence (RBS) or a reversed RBS.
+// Assign color 1 to RBS segments and color 2 to reversed RBS segments. If all segments are RBS, only 1 color is needed; otherwise, 2 colors are sufficient.
+#include <bits/stdc++.h>
+using namespace std;
+using ll=long long;
+int main() {
+	int t;
+	cin>>t;
+	while(t--){
+	    int n;
+	    cin>>n;
+	    string s;
+	    cin>>s;
+	    if(n%2==1){cout<<-1<<endl;}
+	    else{
+	        int balance=0;
+	        vector<int>freq(n,1);
+	        bool pos=false,neg=false;
+	        for(int i=0;i<n;i++){
+	            if(s[i]=='('){balance++;}
+	            else{balance--;}
+	            if(balance>0){pos=true;}
+	            if(balance<0){neg=true;}
+	        }
+	        if(balance!=0){cout<<-1<<endl;continue;}
+	        if(!pos || !neg){
+	            cout<<1<<endl;
+	            for(int i=0;i<n;i++){cout<<1<<" ";}
+	            cout<<endl;
+	        }
+	        else{
+	            cout<<2<<endl;
+	            balance=0;
+	            int start=0;
+	            for(int i=0;i<n;i++){
+	                if(s[i]=='('){balance++;}
+	                else{balance--;}
+	                if(balance==0){
+	                    int color=1;
+	                    int temp=0;
+	                    for(int j=start;j<=i;j++){
+	                        if(s[j]=='('){temp++;}
+	                        else{temp--;}
+	                        if(temp<0){color=2;}
+	                    }
+	                    for(int j=start;j<=i;j++){freq[j]=color;}
+	                    start=i+1;
+	                }
+	            }
+	            for(int i=0;i<n;i++){cout<<freq[i]<<" ";}
+	            cout<<endl;
+	        }
+	    }
+	}
+	return 0;
+}
