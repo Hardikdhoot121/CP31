@@ -1,0 +1,32 @@
+// 1771B - Hossam and Friends
+// crutial line -> SEGMENT ARE GOOD WHEN ALL THE PAIRS OF THAT SEGMENT ARE GOOD. 
+// since in this question we are required to select subarray and we know that subarray are continous set of elements ... so my first thoguth says that mask all the apir of enemies and sicne we are required to select the pair l' to r' such that it satisfies the desired condition , therefore we can think to use nested for loop ... AHHH wait it will give tle so better to have outer for loop on l and the inner one will find the max safest occurance , or the max ele pos such that none of the enemies occurs in b/w that path 
+
+#include <bits/stdc++.h>
+using namespace std;
+using ll=long long;
+int main() {
+	int t;
+	cin>>t;
+	while(t--){
+	    int n,m;
+	    cin>>n>>m;
+	    vector<int>pos(n+1,n); // where we will store minimum corresponsing to its closent occurance of val
+	    while(m--){
+	        int l,r;
+	        cin>>l>>r;
+	        int mini=min(l,r)-1;
+	        int maxi=max(l,r)-1;
+	        pos[mini]=min(pos[mini],maxi);	        
+	    }
+// MAINTAINING THE SUFFIX THING ... because if we break in between the segment calculation for element before the current element also decreases.. 
+        for(int i=n-2; i>=0; i--){
+            pos[i] = min(pos[i],pos[i+1]);
+        }
+	    ll res=0;
+	    for(int i=0;i<n;i++){
+	        res+=pos[i]-i;
+	    }
+        cout<<res<<endl;
+	}
+}
