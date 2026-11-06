@@ -1,0 +1,49 @@
+// **1759D - Make It Round
+// Good one => A new concept: finding the most recent multiple using m - m % k.
+// max possible zeroes is 18 from 1e9 ,1e9 ... so this is out upper bound 
+// we need the higheast multiple to form the digit divisible by 2 or 5 so we simply subtract value with its remainder => k - k%m , so the value obtained is hte perfect remainder 
+// APPROACH -> First, maintain two multisets left and right to store the smaller and larger halves of the current window, keeping their sizes balanced so that the median is always at left.rbegin(). Maintain their sums to calculate the minimum cost of converting each window of size x into its median, and store this cost in minOpsSubarray. Slide the window by removing the outgoing element and rebalancing both sets. Finally, use recursive DP to either select the current subarray and jump x indices ahead or skip the current index, minimizing the cost of selecting k non-overlapping subarrays.
+// CODE 
+#include <bits/stdc++.h>
+using namespace std;
+
+long long p2[19],p5[19];
+
+void solve(){
+    int n,m;
+    cin>>n>>m;
+    int c2=0,c5=0;
+    int temp=n;
+    while(temp%2==0){
+        c2++;
+        temp/=2;
+    }
+    temp=n;
+    while(temp%5==0){
+        c5++;
+        temp/=5;
+    }
+    for(int dig=18;dig>=0;dig--){
+        int extra2=max(0,dig-c2);
+        int extra5=max(0,dig-c5);
+        long long need=p2[extra2]*p5[extra5];
+        if(need<=m){
+            int k=m-m%need;
+            cout<<1LL*k*n<<'\n';
+            return;
+        }
+    }
+}
+
+int main(){
+    ios::sync_with_stdio(false);
+    cin.tie(NULL);
+    p2[0]=p5[0]=1;
+    for(int i=1;i<=18;i++){
+        p2[i]=2*p2[i-1];
+        p5[i]=5*p5[i-1];
+    }
+    int t;
+    cin>>t;
+    while(t--) solve();
+}
