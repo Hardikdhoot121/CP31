@@ -1,0 +1,52 @@
+// 1714E - Add Modulo 10
+// Learning: Identify the repeating pattern in operations instead of simulating them unnecessarily. Here, numbers ending in 2 follow a cycle of +2, +4, +8, +6, which repeats every 20. Hence, modulo 20 can be used to check whether two numbers can reach a common value. Also, handle special cases like numbers ending in 0 or 5 separately, as they behave differently. This helps optimize the solution from potentially large iterations to O(n).
+// GOOD MATH BASED PROBLEM  
+// our point of observation is 0 & 2 ... as soon as we encounters 0 none of the operations are to be performed because it is not possible to get other values after having 0 
+// similar operations can be performed on the value 2 => it will repeat after every 20 numberical values 2+4+8+6=> 20 after that again 2+4+8+6 and so on ... 
+// so simply perform v[i]+=v[i]%10 till we get either 0 or 2 , after that we will perform v[i]+=20 and check whether elements are equal or not ... 
+
+// LEARNING FROM THIS PROBLEM => 
+// CODE 
+#include <bits/stdc++.h>
+using namespace std;
+using ll=long long;
+int main() {
+	int t;
+	cin>>t;
+	while(t--){
+	    ll n;
+	    cin>>n;
+	    vector<ll>v(n);
+	    bool zeroes=false;
+	    for(int i=0;i<n;i++){
+	        cin>>v[i];
+	    }
+	    ll maxi=0;
+	    for(int i=0;i<n;i++){
+	        if(v[i]%10==0){zeroes=true;continue;}
+	        else if(v[i]%10==5){zeroes=true;v[i]+=(v[i]%10);}
+	        else{
+	        while(v[i]%10!=2){v[i]+=v[i]%10;}
+	        }
+	        maxi=max(maxi,v[i]);
+	    }
+	    // now adding the grace value +20 to equalize the number 
+int check=true;
+if(zeroes){
+    for(int i=1;i<n;i++){
+        if(v[i]!=v[0]){check=false;break;}
+    }
+}
+else{
+    ll rem=v[0]%20;
+    for(int i=1;i<n;i++){// Initially, I was trying to make every number equal to maxi by repeatedly adding 20, which could take a large number of iterations. Instead, we can simply compare their remainders modulo 20 because numbers ending in 2 increase by 20 in each cycle, so their relative difference modulo 20 always remains the same.
+        if(v[i]%20!=rem){
+            check=false;
+            break;
+        }
+    }
+}
+if(check){cout<<"yes"<<endl;}
+else cout<<"no"<<endl;
+	}
+}
