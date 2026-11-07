@@ -1,0 +1,56 @@
+// **2278D - Lock and Unlock
+
+// This question is really amazing and is an application of the
+// prefix/suffix sum concept.
+//
+// The minimum number of operations is simply v[n-1] - v[0].
+// This is because, in every operation, we can change the difference
+// between the minimum and maximum elements by at most 1.
+//
+// In the optimal process, we gradually make the extreme elements
+// equal by moving them towards each other. Therefore, the minimum
+// number of operations required is the difference between the
+// maximum and minimum elements.
+//
+// Now, talking about the cost:
+// The cost calculation depends on the difference between two
+// consecutive elements in the sorted array.
+//
+// For every position i, we calculate the gap between v[i] and
+// v[i+1]. Then, we have two choices:
+//
+// 1. Lock the smaller side (i+1 elements) and increase the
+//    remaining elements.
+// 2. Lock the larger side (n-i-1 elements) and decrease the
+//    remaining elements.
+//
+// We choose the cheaper option, which means locking the smaller
+// of the two groups.
+//
+// Therefore, the contribution to the total cost is:
+//
+// (v[i+1] - v[i]) * min(i+1, n-i-1)
+//
+// Adding the contributions of all consecutive gaps gives us
+// the minimum total cost. 
+
+// CODE 
+#include<bits/stdc++.h>
+using namespace std;
+int main(){
+    int t;
+    cin>>t;
+    while(t--){
+        int n;
+        cin>>n;
+        vector<int>a(n);
+        for(int i=0;i<n;i++)cin>>a[i];
+        sort(a.begin(),a.end());
+        long long cost=0;
+        for(int i=0;i<n-1;i++){
+            cost+=1ll*(a[i+1]-a[i])*min(i+1,n-i-1);
+        }
+        cout<<cost<<' '<<a[n-1]-a[0]<<endl;
+    }
+    return 0;
+}
