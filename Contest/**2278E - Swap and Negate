@@ -1,0 +1,35 @@
+//2278E - Swap and Negate
+/* My initial approach was to split the array at every occurrence of 0 and independently calculate the sum of absolute values, the number of negative elements, and the minimum absolute value in each segment. I assumed that negative signs would cancel in pairs, and if one negative remained, I would subtract twice the minimum absolute value.
+
+The mistake was treating zero-separated segments independently. The correct observation is that if we define b[i] = (-1)^(i-1) * a[i], the given operation becomes equivalent to swapping two adjacent elements in b. Since adjacent swaps allow any permutation, we can freely rearrange b. Now, since the original sum becomes an alternating sum of b, we should place the largest ceil(n/2) elements at odd positions and the smallest floor(n/2) elements at even positions to maximize the answer. */
+
+// by making array b make have The original operation is equivalent to simply swapping two adjacent elements in the transformed array b
+// Time Complexity: O(n log n). 
+
+
+#include<bits/stdc++.h>
+using namespace std;
+using ll=long long;
+int main(){
+    int t;
+    cin>>t;
+    while(t--){
+        int n;
+        cin>>n;
+        vector<ll>b(n);
+        for(int i=0;i<n;i++){
+            ll x;
+            cin>>x;
+            b[i]=(i%2==0)?x:-x;
+        }
+        sort(b.begin(),b.end());
+        ll ans=0;
+        for(int i=0;i<n;i++){
+            if(i<n/2) ans-=b[i];
+            else ans+=b[i];
+        }
+        cout<<ans<<endl;
+    }
+    return 0;
+}
+
