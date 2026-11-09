@@ -1,0 +1,127 @@
+// ***2278F - Modulo and Counting
+// AMAZING MATHEMATICS + COMBINATORICS + DP BASED QUESTISON ... 
+// APPROACH:
+// We need to count the number of non-increasing arrays satisfying the given modulo condition.
+// Directly generating all possible arrays is not feasible, so first we try to derive some mathematical restrictions.
+// 
+// MATHEMATICAL OBSERVATION:
+// Using the quotient-remainder property:
+// ai = qi * ai+1 + ri, where ri = ai % ai+1.
+// Rearranging:
+// ai - ai+1 = (qi-1) * ai+1 + ri.
+//
+// Summing over all adjacent elements, the left-hand side telescopes:
+// a1 - an = sum((qi-1) * ai+1) + sum(ri).
+//
+// Since sum(ri) = m, let:
+// E = sum((qi-1) * ai+1).
+//
+// We know a1 <= m+2 and an >= 1, therefore:
+// a1 - an <= m+1.
+// Hence, 0 <= E <= 1.
+//
+// CASE 1: E = 0
+// Since every term is non-negative, every qi must be 1.
+// Therefore:
+// ai+1 <= ai < 2 * ai+1.
+//
+// Also, a1 - an = m.
+// Since a1 <= m+2 and an >= 1, an can only be 1 or 2.
+// But an = 1 is impossible because all quotients being 1 would force every element to be 1.
+// Hence, an = 2 and a1 = m+2.
+//
+// CASE 2: E = 1
+// Since the sum of non-negative integer terms is 1, exactly one term must contribute 1.
+// Therefore:
+// (qi-1) * ai+1 = 1.
+// The only possibility is qi = 2 and ai+1 = 1.
+// This creates a special transition 2 -> 1, and since the array is non-increasing, all subsequent elements must also be 1.
+// Also, a1 - an = m+1, which forces a1 = m+2.
+//
+// FINAL OBSERVATION:
+// Every good array starts with m+2, reaches 2 using transitions having quotient 1,
+// and may contain a suffix consisting entirely of 1s.
+//
+// DP INTUITION:
+// Instead of constructing the complete array, we count the number of valid prefixes.
+// Let dp[i][j] represent the number of ways to construct a prefix of length i,
+// starting from m+2 and ending at j, such that every transition has quotient 1.
+//
+// Initially, only one element exists:
+// dp[1][m+2] = 1.
+//
+// DP TRANSITION:
+// Suppose the new last element is j and the previous element is x.
+// Since the quotient must be 1:
+// j <= x < 2*j.
+//
+// Therefore:
+// dp[i+1][j] = sum(dp[i][x]) for x in [j, min(m+2, 2*j-1)].
+//
+// PREFIX SUM OPTIMIZATION:
+// Since every transition requires a continuous range sum, we build prefix sums
+// over the previous DP row.
+//
+// pref[x] = dp[i][1] + dp[i][2] + ... + dp[i][x].
+//
+// Thus:
+// dp[i+1][j] = pref[min(m+2, 2*j-1)] - pref[j-1].
+//
+// This allows every DP transition to be calculated in O(1), reducing each DP
+// layer from O(m^2) to O(m).
+//
+// ANSWER CALCULATION:
+// Every valid array must eventually reach 2.
+// Once we reach 2, the remaining elements are uniquely determined:
+// either the array ends there or we append only 1s.
+//
+// Hence, every dp[i][2] contributes exactly one valid complete array.
+// Final answer = sum(dp[i][2]) for i from 1 to n.
+//
+// COMPLEXITY:
+// Time: O(n*m)
+// Space: O(n*m)
+
+#include<bits/stdc++.h>
+using namespace std;
+#define ll long long
+const ll mod=998244353;
+
+int main(){
+    ios_base::sync_with_stdio(false);
+    cin.tie(NULL);
+
+    int t;
+    cin>>t;
+    while(t--){
+        int n,m;
+        cin>>n>>m;
+        int mm=m+2;
+
+        vector<vector<ll>>dp(n+1,vector<ll>(mm+1,0));
+        dp[1][mm]=1;
+
+        ll ans=0;
+
+        for(int i=1;i<=n;i++){
+            vector<ll>pref(mm+1,0);
+
+            for(int j=1;j<=mm;j++){
+                pref[j]=(pref[j-1]+dp[i][j])%mod;
+            }
+
+            ans=(ans+dp[i][2])%mod;
+
+            if(i<n){
+                for(int j=2;j<=mm;j++){
+                    int l=j;
+                    int r=min(mm,2*j-1);
+                    dp[i+1][j]=(pref[r]-pref[l-1]+mod)%mod;
+                }
+            }
+        }
+
+        cout<<ans<<'\n';
+    }
+    return 0;
+}
