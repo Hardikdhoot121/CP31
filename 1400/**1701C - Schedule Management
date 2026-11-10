@@ -1,0 +1,47 @@
+// **1701C - Schedule Management
+// EASY ONE 
+
+// No need for priority queue; we only care about total extra tasks and total spare capacity.
+// Greedily calculate both and check whether spare capacity can handle all extra tasks.
+// Binary search on minimum time: lo = 0, hi = 2*m (maximum possible time).
+// If mid is feasible, try reducing the time; otherwise, increase it.
+// CODE 
+#include<bits/stdc++.h>
+using namespace std;
+using ll=long long;
+const int mod=998244353;
+bool check(vector<int>&v,int mid){
+    ll remain=0;
+    ll need=0;
+    for(int i=0;i<v.size();i++){
+        if(v[i]>mid){need+=v[i]-mid;}
+        else{remain+=1LL*(mid-v[i])/2;}
+    }
+    if(remain>=need){return true;}
+    return false;
+}
+int main(){
+    int t;
+    cin>>t;
+    while(t--){
+        int n,m;
+        cin>>n>>m;
+        vector<int>v(n,0);
+        for(int i=0;i<m;i++){
+            int x;
+            cin>>x;
+            v[x-1]++;
+        }
+        int lo=0;
+        int hi=2*m;
+        int res=hi;
+        while(hi>=lo){
+            int mid=lo+(hi-lo)/2;
+            if(check(v,mid)){res=mid;hi=mid-1;}
+            else{lo=mid+1;}
+        }
+        cout<<res<<endl;
+    }
+    return 0;
+}
+
