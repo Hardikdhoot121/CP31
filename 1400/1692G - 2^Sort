@@ -1,0 +1,36 @@
+// 1692G - 2^Sort
+// Easy one => Simply don't overthink and proceed. This question is based on a repeating sequence in a window of size k+1. That's enough of a hint to point you toward the sliding window.
+// CODE 
+#include<bits/stdc++.h>
+using namespace std;
+using ll=long long;
+const int mod=998244353;
+
+int main(){
+    int t;
+    cin>>t;
+    while(t--){
+        int n,k;
+        cin>>n>>k;
+        vector<int>v(n);
+        for(int i=0;i<n;i++){cin>>v[i];}
+        int res=0;
+        int cnt=0;
+        int l=0,r=0;
+        while(r<k){
+            if(v[r]<2*v[r+1]){cnt++;}
+            r++;
+        }
+        while(r<n-1){
+            if(cnt==k){res++;}
+            if(v[l]<2*v[l+1]){cnt--;}
+            if(v[r]<2*v[r+1]){cnt++;}
+            l++;
+            r++;
+        }
+        if(cnt==k){res++;}
+        cout<<res%mod<<endl;
+    }
+    return 0;
+}
+
