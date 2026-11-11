@@ -1,0 +1,55 @@
+// 1648A - Weird Sum 
+// CRAZY MATH BASED ... 
+// APPROACH: Group the row and column indices of all cells having the same color, then calculate the sum of pairwise absolute differences independently for rows and columns.
+// INTUITION: For every color, sort its row/column indices. Instead of checking every pair, use the contribution of each element in sorted order: its contribution is (2*i-k+1)*v[i], where k is the size of the vector.
+
+// CODE 
+#include<bits/stdc++.h>
+using namespace std;
+using ll=long long;
+const int mod=998244353;
+// logic for the count function (2*i+1-k)*(v[i]) from the general term we got from multiple test cases ...  - (k-1)*v[i] - (k-3)*v[i+1] - (k-5)*v[i+2] ... and so on ; 
+ll cnt(vector<int>&v){
+    sort(v.begin(),v.end());
+    int k=v.size();
+    ll ans=0;
+    for(int i=0;i<v.size();i++){
+        ans+=(2LL*i+1-k)*(v[i]);
+    }
+    return ans;
+}
+
+int main(){
+    int n,m;
+    cin>>n>>m;
+    int maxi=0;
+    vector<vector<int>>v(n,vector<int>(m,0));
+    for(int i=0;i<n;i++){
+        for(int j=0;j<m;j++){
+            cin>>v[i][j];
+            v[i][j]--;
+            maxi=max(maxi,v[i][j]);
+        }
+    }
+    vector<vector<int>>x_color(maxi+1);
+    vector<vector<int>>y_color(maxi+1);
+
+    for(int i=0;i<n;i++){
+        for(int j=0;j<m;j++){
+            x_color[v[i][j]].push_back(i);
+            y_color[v[i][j]].push_back(j);
+        }
+    }
+    // now we have x[0] => 1 2 4 6 7 8 ... random element  
+    // now we have x[1] => 1 2 4 6 7 8 ... random element  
+    // 
+    // TILL 
+    // now we have x[maxi] => 1 2 4 6 7 8 ... random element
+    ll res=0;
+    for(int i=0;i<=maxi;i++){ // these x_color and y_color are the vector in ascending order storing the count 
+        res+=cnt(x_color[i]);
+        res+=cnt(y_color[i]);
+    }
+    cout<<res<<endl;
+}
+
