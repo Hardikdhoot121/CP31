@@ -1,0 +1,32 @@
+// 1634B - Fortune Telling 
+// EASY BUT GOOD MULTI CONCEPTUAL OBSERVATION BASED QUESTION ... 
+// This problem is amazing since it is completley based on parity checking and OBSERVATION => AND THE OBSERVATION IS THAT Notice that the operations + and ⊕ have the same effect on the parity
+// so what ?? wait see we are given x and x+3 ... they have different parity and we are also told that correct answer will be any one of the both person => and if we observe carefully since the difference between both is odd thereforce both will begin at different parity 
+// AND ONE MORE PLUS POINT IS IF YOU PERFORM ADD AND XOR PARATY CHANGES IN SIMIALR ORDER 
+// O + O => EVEN (0) 
+// e + e => EVEN (0) 
+// O + e => ODD  (1) 
+// e + O => ODD (1)
+
+// SO FOR EACH NUMBER WE JUST NEED TO CHECK THE FINAL PARITY ... TOTAL XOR OR THE NUMBERS WITH THE Y OR CHECK FOR THE TOTAL SUM IF THAT TOTAL SUM AND Y HAVE SAME PARITY THEN ALICE OTHERWISE BOB 
+
+#include<bits/stdc++.h>
+using namespace std;
+using ll=long long;
+const int mod=998244353;
+int main(){
+    int t;
+    cin>>t;
+    while(t--){
+        ll n,x,y;
+        cin>>n>>x>>y;
+        vector<ll>v(n);
+        ll sum=x;
+        for(int i=0;i<n;i++){
+            cin>>v[i];
+            sum+=v[i];
+        }
+        cout<<((sum%2==y%2)?"Alice":"Bob")<<endl;
+    }
+    return 0;
+}
