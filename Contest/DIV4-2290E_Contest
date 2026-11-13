@@ -1,0 +1,69 @@
+// 2290E - Avalanche
+
+// THIS IS REALLY AMAZING MATH , COMPUTATION BASED PROBLEM , ELSE ITS CODE IS JUST CAKEWALK ... UNDERSTANDING ITS APPORACH IS TOUGH PART 
+// Approach:
+// 1. Weight Definition (w[i]):
+//    - Define w[i] as the exact number of moves a single stone at pile i generates until it completely disappears from the board.
+//    - Base Case (i = 0, 0-based): Removing a stone from pile 0 adds no stones to the left. Thus, it takes 1 move: w[0] = 1.
+//    - Recurrence (i > 0): Removing 1 stone from pile i takes 1 current move and spawns 1 stone in each of the previous k piles [max(0, i-k) ... i-1].
+//      Therefore: w[i] = 1 + sum(w[j]) for j in [max(0, i-k) ... i-1].
+//
+// 2. Why Total Moves (W) are Fixed & Decrease by Exactly 1 per Move:
+//    - Total board weight is W = sum(v[i] * w[i]).
+//    - Whenever ANY player picks a stone from ANY pile i:
+//      * Pile i loses 1 stone -> weight changes by -w[i].
+//      * Each pile j in [max(0, i-k) ... i-1] gains 1 stone -> weight changes by +sum(w[j]).
+//      * Net change: delta_W = -w[i] + sum(w[j]) = -(1 + sum(w[j])) + sum(w[j]) = -1.
+//    - Since every move reduces W by 1 and the game ends at W = 0, the game is deterministic in length and lasts EXACTLY W moves regardless of player choices.
+//    - If W is Odd, Alice makes the last move and wins; if W is Even, Bob wins.
+//
+// 3. Dry Run Verification (n = 4, k = 2, v = [0, 0, 1, 0] -> 1 stone at index 2):
+//    - Weights for k = 2:
+//      * w[0] = 1 (Odd)
+//      * w[1] = 1 + w[0] = 1 + 1 = 2 (Even)
+//      * w[2] = 1 + w[0] + w[1] = 1 + 1 + 2 = 4 (Even)
+//      * w[3] = 1 + w[1] + w[2] = 1 + 2 + 4 = 7 (Odd)
+//    - For v = [0, 0, 1, 0], total moves W = 1 * w[2] = 4 moves:
+//      Move 1 (Alice picks i=2): [1, 1, 0, 0] | Move 2 (Bob picks i=1): [2, 0, 0, 0]
+//      Move 3 (Alice picks i=0): [1, 0, 0, 0] | Move 4 (Bob picks i=0): [0, 0, 0, 0] -> Bob wins (4 is Even).
+//
+// 4. Parity Filtering & DP Debugging Note:
+//    - In W = sum(v[i] * w[i]), piles with Even w[i] always contribute an Even value (v[i] * Even = Even), which never affects the parity of W.
+//    - Only piles with Odd w[i] affect the parity of W.
+//    - Crucial Bug Fix: When using XOR to track parity on Odd-weight piles, each stone contributes 1 (so v[i] stones contribute v[i] % 2), meaning we must do ans ^= (v[i] & 1LL) or sum += v[i], NOT ans ^= v[i] (which corrupts higher bits).
+//
+// 5. Optimization from O(n) Prefix-XOR DP to (k + 1) Modulo Check:
+//    - Instead of computing w[i] % 2 via prefix XOR (sxor = dp[i] ^ dp[left], w = sxor ^ 1), observe the sliding window of size k:
+//      * i = 0: w[0] = 1 (ODD).
+//      * i = 1 to k: w[0] (ODD) sits inside the sliding window of size k, making the window sum ODD, so w[i] = 1 + ODD = EVEN for all k elements.
+//      * i = k + 1: w[0] finally exits the k-sized window! Now the window [1 ... k] contains ONLY EVEN weights, so w[k+1] = 1 + EVEN = ODD again.
+//    - Hence, w[i] is Odd iff i % (k + 1) == 0.
+
+// Intuition:
+// 1. Anchor & Ripple Effect: Pile 0 is the boundary anchor (no piles to its left), so removing a stone there just deletes it in 1 move (w[0] = 1, Odd). Every other pile ripples stones backward into the previous k piles.
+// 2. Invariant Game Length: This looks like an optimal-strategy game, but because w[i] equals 1 plus the exact sum of the piles it spawns into, every move trades 1 stone of weight w[i] for stones totaling w[i] - 1. The players have zero control over when the game ends.
+// 3. The (k + 1) Sliding Window Cycle: An Odd weight acts like a "blocker" for the next k positions—as long as that single Odd weight is inside the lookback window of size k, adding 1 to an Odd window sum forces the next k weights to be Even. The moment the window shifts past k steps (at index k + 1), the Odd weight drops out, the window sum becomes Even, and "+ 1" births a new Odd weight. This creates a repeating cycle of [1 Odd, k Evens] of length (k + 1).
+
+
+// SIMPLIFIED APPROACH CODE ... 
+#include<bits/stdc++.h>
+using namespace std;
+using ll=long long;
+const int mod=998244353;
+int main(){
+    int t;
+    cin>>t;
+    while(t--){
+        int n,k;
+        cin>>n>>k;
+        vector<ll>v(n);
+        for(int i=0;i<n;i++){cin>>v[i];}
+        ll sum=0;
+        for(int i=0;i<n;i++){
+            if(i%(k+1)==0){sum+=v[i];}
+        }
+        cout<<(sum%2?"Alice":"Bob")<<endl;
+    }
+    return 0;
+}
+
