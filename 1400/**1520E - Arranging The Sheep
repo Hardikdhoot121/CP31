@@ -1,0 +1,36 @@
+**1520E - Arranging The Sheep
+// This problem uses the Median Minimization Technique
+
+// Approach: Store the positions of all sheep after normalizing each position as a[i] = pos[i] - i.
+// We need to minimize the summation of |a[i] - x|, which is minimized when x is the median.
+// Intuition: The median minimizes the sum of absolute differences because moving the meeting point
+// away from the median increases the total distance; hence, we align all sheep around the median.
+
+// code 
+
+#include<bits/stdc++.h>
+using namespace std;
+using ll=long long;
+int main(){
+    int t;
+    cin>>t;
+    while(t--){
+        int n;
+        cin>>n;
+        string s;
+        cin>>s;
+        vector<ll>a;
+        for(int i=0;i<n;i++){
+            if(s[i]=='*'){
+                a.push_back(i);
+            }
+        }
+        ll idx=(a.size()-1)/2;
+        long long res=0;
+        for(int i=0;i<a.size();i++){
+            res+=abs(a[i]-(a[idx]-idx+i));
+        }
+        cout<<res<<endl;
+    }
+    return 0;
+}
