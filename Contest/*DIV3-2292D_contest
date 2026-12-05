@@ -1,0 +1,31 @@
+// *2292D - Unexpected Precipitation
+// DP ON GAMES ... GOOD QUESTION WHERE STATES ARE TRANSFERRED 
+// observation is that string should be completely alternating for producing sequence 
+
+// Approach: Use Minimax DP to calculate the optimal future difference (Sunny's spending - Aubrey's spending). Sunny tries to maximize this difference, while Aubrey tries to minimize it.
+
+// Concept & Learning: Maintain two DP states: dp[i][0] represents the state where Sunny is on the left, and dp[i][1] represents the state where Aubrey is on the left. On BUY, both participants pay their respective prices but remain on their current sides, so the state remains unchanged. On SKIP, neither spends anything, but both participants completely swap their sides, changing the state from Sunny-left to Aubrey-left or vice versa. Therefore, Sunny chooses MAX in his state, while Aubrey chooses MIN in hers.
+
+#include <bits/stdc++.h>
+using namespace std;
+using ll=long long;
+int main() {
+	int t;
+	cin>>t;
+	while(t--){
+	    int n;
+	    cin>>n;
+	    vector<ll>x(n);
+	    vector<ll>y(n);
+	    for(int i=0;i<n;i++){cin>>x[i];}
+	    for(int i=0;i<n;i++){cin>>y[i];}
+	    vector<vector<ll>>dp(n+1,vector<ll>(2,0));// will store two states when sunny on left and when Aubrey on left 
+	    for(int i=n-1;i>=0;i--){
+	        dp[i][0]=max(x[i]-y[i]+dp[i+1][0],dp[i+1][1]);//sunny can buy or sell 
+	        dp[i][1]=min(y[i]-x[i]+dp[i+1][1],dp[i+1][0]);//aubrey can buy or sell but want to minimize the sunny effect 
+	    }
+	    if(dp[0][0]>0){cout<<"Sunny"<<endl;}
+	    else if(dp[0][0]<0){cout<<"Aubrey"<<endl;}
+	    else{cout<<"Draw"<<endl;}
+	}
+}
