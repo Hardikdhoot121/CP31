@@ -1,0 +1,23 @@
+// 1475C - Ball in Berland
+// easy one , based on basic counting principle ... count for the total , since k pairs are possibe so total valid group pairs of 2 is kc2 - all invalid pairs ... 
+// invalid pairs form => same boy || same girl occurance in the input data 
+
+// CODE 
+#include <bits/stdc++.h>
+using namespace std;
+using ll=long long;
+int main() {
+	int t;
+	cin>>t;
+	while(t--){
+	    ll a,b,k;
+	    cin>>a>>b>>k;
+	    vector<ll>c1(a,0),c2(b,0);
+	    for(int i=0;i<k;i++){ll x;cin>>x;c1[x-1]++;}
+	    for(int i=0;i<k;i++){ll x;cin>>x;c2[x-1]++;}
+	    ll ans=1LL*k*(k-1)/2;
+	    for(auto x:c1){ans-=x*(x-1)/2;}
+	    for(auto x:c2){ans-=x*(x-1)/2;}
+	    cout<<ans<<endl;
+	}
+}
