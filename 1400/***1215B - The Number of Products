@@ -1,0 +1,26 @@
+// ***1215B - The Number of Products
+// THIS QUESTIONS IS GOOD ONE ... INTERVIEW FAVOURITE regarding negative/positive parity change .
+// before getting to the negative positive numbers you must know how total subarray are n(n+1)/2;
+// now we will simply find the positive subarrays .. NO NOT ACTUALLY WE INSTEAD OF FINDING NEGATIVE SUBARRAY we will simply do total-positive
+// NOW WE NEED TO FIND POSITIVE SUBARRAY .. manually counting for the positive subarray would end up taking huge time , so simply TRACK THE STATES ... TO DO SO , maintain a running count of negatives seen so far => parity of (#neg in prefix) is all we need , to have positive subarray either have (even,even) or (odd,odd) pair
+// so just maintain count , even , odd variable => with each movement over the array update the parity and the counter dynamically ... this will give me results ... and total-res will be negative. 
+
+#include <bits/stdc++.h>
+using namespace std;
+using ll=long long;
+int main() {
+	int n;
+	cin>>n;
+	ll even=1;   // pref[0] = 0 negatives => even parity , already counted
+	ll odd=0;
+	ll res=0;    // res = count of positive subarrays
+	ll cur=0;    // running count of negatives in prefix
+	for(int i=1;i<=n;i++){
+	    ll x;cin>>x;
+	    if(x<0){cur++;}
+	    if(cur%2==0){res+=even;even++;}
+	    else{res+=odd;odd++;}
+	}
+	ll negative=1LL*n*(n+1)/2-res;
+	cout<<negative<<" "<<res;
+}
