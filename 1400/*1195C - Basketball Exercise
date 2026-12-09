@@ -1,0 +1,20 @@
+// *1195C - Basketball Exercise
+// easy one somewhat similar to houser robber pattern of take and not take ... just assign the first element now for the second element we have the choice , either continue then we need to consider the previous travelling path only and if we are considering path change then add that previous element of path too .
+#include <bits/stdc++.h>
+using namespace std;
+using ll=long long;
+int main() {
+	int n;
+	cin>>n;
+	vector<ll>a(n),b(n);
+	for(int i=0;i<n;i++){cin>>a[i];}
+	for(int i=0;i<n;i++){cin>>b[i];}
+	vector<ll>dp0(n),dp1(n);
+	dp0[0]=a[0];dp1[0]=b[0];
+	for(int i=0;i<n-1;i++){
+	    dp0[i+1]=max(dp1[i]+a[i+1],dp0[i]);
+	    dp1[i+1]=max(dp0[i]+b[i+1],dp1[i]);
+	}
+	cout<<max(dp0[n-1],dp1[n-1])<<endl;
+
+}
