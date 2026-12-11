@@ -1,0 +1,34 @@
+// *1350B - Orac and Models
+// GOOD LEVEL QUESTION ... BASED ON THE DIVISIBLITY RULE 
+// This question is somewhat similar to LIS , but where we use to track increasing element only ... here we will track increasing element along with the index in order such that i%j ==0 where i>j and s[i]>s[j] 
+// here we will use dp[i] to store the max possible count till index i
+
+#include <bits/stdc++.h>
+using namespace std;
+using ll=long long;
+int main(){
+	int t;
+	cin>>t;
+	while(t--){
+	    ll n;
+	    cin>>n;
+	    ll maxi=1;
+	    vector<ll>v(n+1,0);
+	    for(int i=1;i<=n;i++){cin>>v[i];}
+	    vector<ll>dp(n+1,1);
+	    for(int i=1;i<=n;i++){
+	        for(int j=1;j*j<=i;j++){
+	            if(i%j==0){
+	            if(v[j]<v[i]){dp[i]=max(dp[i],dp[j]+1);}
+	            // Fixed: Also check paired divisor i / j 
+                if (v[i/j] < v[i]) {
+                    dp[i] = max(dp[i], dp[i/j]+1);
+                }
+                maxi=max(maxi,dp[i]);
+	        }}
+	    }
+	    cout<<maxi<<endl;
+
+	}
+return 0;
+}
