@@ -1,0 +1,55 @@
+// **2295E. Longest Simple Path (Graph Theory + DP)
+// MEDIUM LEVEL QUESTION BASED ON 2D GRID DP (similar to DAG longest path) 
+/*
+Intuition:
+Har number 2^x * 3^y format me hai. Agar a_i, a_j se divide hota hai, toh matlab x_i >= x_j aur y_i >= y_j. 
+Ye exactly ek 2D grid jaisa DAG ban jata hai jisme hum sirf right ya up move kar sakte hain (yaani coordinates badha sakte hain).
+Hume longest simple path nikalna hai. Kyunki graph DAG hai aur edges sirf badhte coordinates ki taraf jaate hain, 
+hum 2D DP use kar sakte hain: dp[i][j] = max path ending at (i, j). 
+Har cell (i, j) par, ya toh hum padosi se aa sakte hain (i-1, j) ya (i, j-1) se.
+
+Approach:
+BFS/DFS ki zarurat nahi, kyunki graph ka structure monotonic hai. 
+1. Ek 2D array `cnt[i][j]` banao jo bataye ki coordinates (i, j) par kitne nodes hain (duplicates handle karne ke liye).
+2. Ek 2D DP array `dp[i][j]` banao, jahan `dp[i][j] = cnt[i][j] + max(dp[i-1][j], dp[i][j-1])`.
+3. Har cell par max value track karo (`ans = max(ans, dp[i][j])`).
+Time complexity: O(maxX * maxY), jo constraints ke hisaab se O(10^6) hai, bilkul fast.
+*/
+
+// CODE 
+#include <bits/stdc++.h>
+using namespace std;
+using ll=long long;
+const ll mod=1e9+7;
+int main() {
+    int t;
+    cin>>t;
+    while(t--){
+        int n;
+        cin>>n;
+        vector<int> x(n),y(n);
+        int mx=0,my=0;
+        for(int i=0;i<n;i++){
+            cin>>x[i]>>y[i];
+            mx=max(mx,x[i]);
+            my=max(my,y[i]);
+        }
+        // simply find for the connected components and our base is we need to find (i,j) connected to (i-x,j-y) since 2,3 are connected primes only ... 
+        vector<vector<int>>cnt(mx+1,vector<int>(my+1,0));
+        vector<vector<int>>dp(mx+1,vector<int>(my+1,0));
+        ll ans=0;
+        for(int i=0;i<n;i++){
+            cnt[x[i]][y[i]]++;
+        }
+        for(int i=1;i<=mx;i++){
+            // checking for the connected components .. 
+            for(int j=1;j<=my;j++){
+                // double ended connetedness 
+                // if(dp[i][j])>
+                dp[i][j]=cnt[i][j]+max(dp[i-1][j],dp[i][j-1]);
+                ans=max(ans,(1LL)*dp[i][j]);
+            }
+        }
+        cout<<ans<<endl;
+    }
+}
