@@ -1,0 +1,71 @@
+// 2295F. Monkey Jumps
+// HARD : AMAZING QUESTIONS BASED ON THE GRAPH THEORY + BFS (could be done easily if you were in regular practice)
+/*
+Intuition:
+Har jump ki cost 1 hai aur humein minimum jumps chahiye, isliye BFS use kiya hai—pehle kam jumps mein reachable branches cover hongi aur baad mein kisi node ka shorter distance nahi banega.
+Regular jump ke saath-saath elasticity jump (`h_k <= 2*h_u - h_v`) bhi single jump mein hoti hai, jisme `v` ek springboard/trampoline ka kaam karta hai.
+Adjacency lists ko height ke ascending order mein sort isliye kiya taaki `ptr[v]` se chhote `h_k` pehle process hon aur dobara check na karne padein (Pattern: Shortest path in unweighted graph + monotonic two-pointer/bookmark over sorted neighbors).
+
+Approach:
+BFS ke dauran jab `u` pop hota hai, hum un neighbors `v` (`h_v <= h_u`) ko dekhte hain jo regular jump (`u -> v`) aur elasticity jump (`u -> k` via `v` with `h_k <= 2*h_u - h_v`) dono dete hain.
+Chhoti heights wale `v` ke liye `h_v > h_u` aate hi loop `break` ho jaata hai, aur `adj[v]` sorted hone ke kaaran `ptr[v]` sirf aage badhta hai (`ptr[v]++`) bina peeche jaaye ya repeat hue.
+Har node queue mein at most `N` baar aata hai aur sorting + `ptr[v]` ke saath har edge amortized `O(log M)` / `O(1)` mein handle hoti hai.
+Is tarah interlinked traversal ke bawajood sorting ka `O(M log M)` aur BFS ka `O(N)` milkar total time complexity `O(N + M log M)` banti hai.
+*/
+
+#include <bits/stdc++.h>
+using namespace std;
+using ll=long long;
+int main() {
+    int t;
+    cin>>t;
+    while(t--){
+        int n,m,s;
+        cin>>n>>m>>s;
+        vector<ll>h(n+1);
+        for(int i=1;i<=n;i++){
+            cin>>h[i];
+        }
+        vector<vector<int>>adj(n+1);
+        for(int i=0;i<m;i++){
+            int u,v;
+            cin>>u>>v;
+            adj[u].push_back(v);
+            adj[v].push_back(u);
+        }
+        for(int i=1;i<=n;i++){
+            sort(adj[i].begin(),adj[i].end(),[&](int a,int b){ // sorting must be done on the basis of height otherwise there makes no sense of having ptr array to track heights.
+                return h[a]<h[b];
+            });
+        }
+        vector<int>dist(n+1,-1);
+        vector<int>ptr(n+1,0);
+        queue<int>q;
+        dist[s]=0;
+        q.push(s);
+        while(!q.empty()){
+            int u=q.front();
+            q.pop();
+            for(int v:adj[u]){
+                if(h[v]>h[u])break;
+                if(dist[v]==-1){
+                    dist[v]=dist[u]+1;
+                    q.push(v);
+                }
+                ll lim=2LL*h[u]-h[v];
+                while(ptr[v]<(int)adj[v].size() && h[adj[v][ptr[v]]]<=lim){
+                    int k=adj[v][ptr[v]];
+                    ptr[v]++;
+                    if(dist[k]==-1){
+                        dist[k]=dist[u]+1;
+                        q.push(k);
+                    }
+                }
+            }
+        }
+        for(int i=1;i<=n;i++){
+            cout<<dist[i]<<" ";
+        }
+        cout<<endl;
+    }
+}
