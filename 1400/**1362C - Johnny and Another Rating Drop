@@ -1,0 +1,43 @@
+1362C - Johnny and Another Rating Drop
+// EASY ONE 
+// From the constraints alone, it is clear that O(n^2), O(n^0.5), or even O(n)
+// time complexity solutions would not be efficient enough. Therefore, we
+// need to look for an O(log n) solution.
+//
+// If we observe the test cases, we can notice a pattern:
+//
+// 000
+// 001
+// 010
+// 011
+// 100
+// 101
+// 110
+// 111
+//
+// On closer observation, we can see that the bit at the 0th position changes
+// 8 times, the bit at the 1st position changes 4 times, and the bit at the
+// 2nd position changes only 2 times.
+//
+// Therefore, we can conclude that the answer can be calculated using the
+// summation of n / 2^i.
+
+
+#include <bits/stdc++.h>
+using namespace std;
+using ll=long long;
+int main() {
+    int t;
+    cin>>t;
+    while(t--){
+        ll n;
+        cin>>n;
+        ll res=0;
+        ll i=1;
+        while(n>=i){
+            res+=n/i;
+            i*=2LL;
+        }
+        cout<<res<<endl;
+    }
+}   
