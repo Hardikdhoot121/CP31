@@ -1,0 +1,46 @@
+// **414B - Mashmokh and ACM
+// intuition => Since the constraints are small, precomputing all divisors is feasible, and the condition depends only on divisibility of adjacent elements. This gives a clear hint to build sequences incrementally using DP: for each length, transitions only depend on valid divisors of the last element, and we sum up counts from length 1 to k.
+
+// approach => Precompute all divisors for every number 1..n in O(n sqrt n). Define dp[len][last] as the number of valid sequences of length 'len' ending at 'last'. Base case dp[1][i] = 1 for all i, then transition dp[len][j] = sum of dp[len-1][x] over all divisors x of j. Finally, sum dp[k][i] over all i modulo 1e9+7.
+#include <bits/stdc++.h>
+using namespace std;
+using ll=long long;
+const ll mod=1e9+7;
+int main() {
+    // fastens speed of terminal 
+    ios::sync_with_stdio(false); // disbles c from cpp 
+    cin.tie(nullptr); // prevents auto flusing 
+    
+    int n,k;
+    cin>>n>>k;
+    vector<vector<int>>factors(n+1);
+    for(int i=1;i<=n;i++){
+        for(int j=1;j*j<=i;j++){
+            if(i%j==0){
+                factors[i].push_back(j);
+                if(i/j!=j){
+                    factors[i].push_back(i/j);
+                }
+            }
+        }
+    }
+    
+    int dp[k+1][n+1];
+    memset(dp,0,sizeof(dp));
+    for(int i=1;i<=n;i++){
+        dp[1][i]=1;
+    }
+    for(int i=2;i<=k;i++){
+        for(int j=1;j<=n;j++){
+            dp[i][j]=0;
+            for(auto x:factors[j]){
+                dp[i][j]=(dp[i][j]+dp[i-1][x])%mod; // using the factors here ... condition: n-1 good pairs trrough dp + checking for the last good pair.
+            }
+        }
+    }
+    ll ans=0;
+    for(int i=1;i<=n;i++){
+        ans=(ans+dp[k][i])%mod;
+    }
+    cout<<ans<<endl;
+}
