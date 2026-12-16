@@ -1,0 +1,53 @@
+2297B - Cut by GCD
+// concept => Number Theory + Divisor Enumeration + Symmetric Difference of Sets.
+// Learning: Smallest c with gcd(a,c) != gcd(b,c) always lies in the symmetric difference of divisors of a and b.
+// Pattern: Ordered sets (std::set) store divisors sorted; first mismatch directly gives the minimum valid element.
+
+// intuition => If a == b, gcds are always equal for any c => -1.
+// If a != b: if c | a but c ∤ b, then gcd(a,c) = c while gcd(b,c) < c => unequal.
+// Hence, answer is the smallest divisor present in one number's divisor set but absent in the other's.
+
+// approach =>
+// 1. Sort a = min, b = max; base case: if a == b return -1.
+// 2. Populate ordered sets s1, s2 with all divisors of a and b in O(sqrt(N)).
+// 3. Init res = b if b % a == 0 (b itself works when a | b), else INT_MAX.
+// 4. Traverse s2: first divisor not in s1 is smallest of (divs(b) \ divs(a)) -> update res and break.
+// 5. Traverse s1: first divisor not in s2 is smallest of (divs(a) \ divs(b)) -> update res and break.
+// 6. Print res (min of both valid candidates).
+// TC: O(sqrt(a) + sqrt(b) + D log D) per testcase (D <= ~1344 for 1e9). SC: O(D).
+
+// CODE 
+#include <bits/stdc++.h>
+using namespace std;
+using ll=long long;
+const ll mod=1e9+7;
+void f(ll a,set<ll>&s1){
+    for(ll i=1;i*i<=a;i++){
+        if(a%i==0){
+            s1.insert(a/i);
+            if(a/i!=i){s1.insert(i);}
+        }
+    }      
+}
+int main() {
+   int t;
+   cin>>t;
+   while(t--){
+        ll a,c;
+        cin>>a>>c;
+        ll b=max(a,c);
+        a=min(a,c);
+        if(a==b){cout<<-1<<endl;continue;}
+        ll res=(b%a==0)?b:INT_MAX;
+        set<ll>s1;
+        set<ll>s2;
+        f(a,s1);f(b,s2);
+        for(auto &ele:s2){
+            if(s1.find(ele)==s1.end()){res=min(res,ele);break;}
+        }
+        for(auto &ele:s1){
+            if(s2.find(ele)==s2.end()){res=min(res,ele);break;}
+        }
+        cout<<res<<endl;
+   }
+}
