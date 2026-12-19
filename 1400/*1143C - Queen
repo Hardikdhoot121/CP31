@@ -1,0 +1,38 @@
+// *1143C - Queen 
+// easy one just need numeric order traversal ... 
+// READ THE QUESTSION CAREFULLY => "If there are several such vertices, you select the one with the smallest number." THIS LINE ITSELF SIGNIFIES THAT WE NEED TO TRAVERSE IN NUMERIC ORDER for(i=1 -> n)
+// CODE 
+#include <bits/stdc++.h>
+using namespace std;
+using ll=long long;
+int main() {
+    int n;
+    cin>>n;
+    vector<vector<int>>adj(n+1);
+    vector<int>c(n+1);
+    int root=-1;
+    for(int i=1;i<=n;i++){
+        int x;
+        cin>>x;
+        if(x!=-1){adj[x].push_back(i);}
+        else{root=i;}
+        cin>>c[i];
+    }
+    // dfs traversal hoga yaha sai parent ko and dfs traversal mai woh stack dega tabhi desired result obtain hoga ... 
+    vector<int>res;
+    for(int i=1;i<=n;i++){
+        if(i==root)continue;
+        if(c[i]==0)continue;
+        bool ok=true;
+        for(int child:adj[i]){
+            if(c[child]==0){ok=false;break;}
+        }
+        if(ok)res.push_back(i);
+    }
+    if(res.empty()){
+        cout<<-1<<endl;
+    }else{
+        for(int x:res)cout<<x<<" ";
+        cout<<endl;
+    }
+}
