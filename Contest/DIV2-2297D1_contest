@@ -1,0 +1,35 @@
+// DIV2-2297D1_contest
+// D1 - Add and Protect (easy version)
+// intuition => Initially I thought about incrementing each element in between keeping the first and last unincremented, but what to do with the first and last boundary elements wasn't clear. Thinking further, I noticed the pattern that keeping one number constant increments n-1 elements per iteration, so the sum increases by n-1 each step. However, there is a catch: numbers wrap around modulo m once they try to exceed m-1, subtracting m from the sum (for example, with a = [1,2,3,4] and m = 6, keeping the 4th element constant gives [2,3,3,5] -> [3,4,4,5] -> [4,5,5,5] reaching max sum 19, and doing one more step wraps the 5s to 0, crashing the sum). So overall we conclude New Sum = Old Sum + X*(n-1) - Y*m, meaning the sum can only shift by multiples of g = gcd(n-1, m). Without the wrap constraint the max sum would be (m-1)*n; therefore, we take that max target and subtract the minimal difference (target - sum) % g so the final sum stays congruent modulo g.
+
+// approach => 
+// 1. Read n, m and compute the initial sum `sumA` of the array.
+// 2. Set the maximum possible target sum as `target = n * (m - 1)`.
+// 3. Compute the invariant modulus `g = gcd(n - 1, m)`.
+// 4. Find the largest value <= target that has the same remainder mod g as sumA by subtracting `(target - sumA) % g`.
+// 5. Print the resulting maximum sum.
+// Time Complexity: O(n) per testcase. Space Complexity: O(1).
+
+#include <bits/stdc++.h>
+using namespace std;
+using ll=long long;
+const ll mod=1e9+7;
+int main() {
+    int t;
+    cin>>t;
+    while(t--){
+        ll n,m;
+        cin>>n>>m;
+        ll sumA=0;
+        for(int i=0;i<n;i++){
+            ll x;
+            cin>>x;
+            sumA+=x;
+        }
+        ll target=n*(m-1);
+        ll g=__gcd(n-1,m);
+        ll ans=target-(target-sumA)%g;
+        cout<<ans<<endl;
+    }
+    return 0;
+}
