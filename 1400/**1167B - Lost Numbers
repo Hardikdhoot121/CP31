@@ -1,0 +1,53 @@
+1167B - Lost Numbers
+// EASY ONE => INTERACTIVE PROBLEM 
+// here we just need to ask the judge at most 4 queries: the first 3 numbers can be found in 2 queries (1,2) and (2,3), and the remaining 3 numbers in another 2 queries (4,5) and (5,6). So by maintaining a map of pairwise products, calling queries, and spotting the common element, we can recover the complete permutation to get our answer...
+#include <bits/stdc++.h>
+using namespace std;
+using ll=long long;
+const ll mod=1e9+7;
+
+int query(int i,int j){
+    cout<<"? "<<i+1<<" "<<j+1<<endl;
+    int ans;
+    cin>>ans;
+    return ans;
+}
+
+int common(pair<int,int>a,pair<int,int>b){
+    if(a.first==b.first||a.first==b.second)return a.first;
+    else return a.second;
+}
+
+int other(pair<int,int>p,int a){
+    if(p.first==a)return p.second;
+    else return p.first;
+}
+
+int main() {
+    vector<int>arr={4,8,15,16,23,42};
+    int n=arr.size();
+    map<int,pair<int,int>>m;
+    for(int i=0;i<n;i++){
+        for(int j=i+1;j<n;j++){
+            m[arr[i]*arr[j]]={arr[i],arr[j]};
+        }
+    }
+    vector<int>ans(6);
+    auto p1=m[query(0,1)];
+    auto p2=m[query(1,2)];
+    ans[1]=common(p1,p2);
+    ans[0]=other(p1,ans[1]);
+    ans[2]=other(p2,ans[1]);
+    p1=m[query(3,4)];
+    p2=m[query(4,5)];
+    ans[4]=common(p1,p2);
+    ans[3]=other(p1,ans[4]);
+    ans[5]=other(p2,ans[4]);
+    cout<<"! ";
+    for(auto x:ans){
+        cout<<x<<' ';
+    }
+    cout<<endl;
+    return 0;
+}
+
