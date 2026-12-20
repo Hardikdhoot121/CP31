@@ -1,0 +1,22 @@
+// **1110B - Tape
+// intuition => We need to cover all n points using k segments with minimum total length. Starting with k separate segments costs a base of k (1 unit per segment), and merging adjacent points into the same segment adds their gap (v[i] - v[i-1]). To form k segments from n points, we must merge exactly (n - k) times, so we greedily cover the (n - k) smallest gaps and skip the (k - 1) largest gaps. Therefore, the total minimum length is simply k plus the sum of the smallest (n - k) gaps.
+#include <bits/stdc++.h>
+using namespace std;
+using ll=long long;
+int main() {
+    ll n,m,k;
+    cin>>n>>m>>k;
+    vector<int>v(n);
+    vector<int>res;
+    for(int i=0;i<n;i++){
+        cin>>v[i];
+        if(i!=0){res.push_back(v[i]-v[i-1]);}
+    }
+    sort(res.begin(),res.end());
+    // total n-k merges + k individual segments ... 
+    ll total=0;
+    for(int i=0;i<n-k;i++){
+        total+=res[i];
+    }
+    cout<<total+k<<endl;
+}
