@@ -1,0 +1,25 @@
+// 1320A - Journey Planning
+//  The given expression is => ci+1−ci=bci+1−bci ... with a obvious observation that along journey bi-i remains constant.
+// CODE 
+#include <bits/stdc++.h>
+using namespace std;
+using ll=long long;
+int main() {
+	int n;
+	cin>>n;
+	map<int,vector<int>>mp;
+	for(int i=0;i<n;i++){
+	    int x;
+	    cin>>x;
+	    mp[x-i].push_back(x);
+	}
+	ll res=0;
+	for(auto &x:mp){
+	    ll cnt=0;
+	    for(int i=0;i<x.second.size();i++){
+	        cnt+=x.second[i];
+	    }
+	    res=max(res,cnt);
+	}
+	cout<<res<<endl;
+}
