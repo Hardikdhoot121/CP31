@@ -1,0 +1,41 @@
+// 2305D. Separate Lily Pads
+// problem => All frogs start at given lily pads; if multiple frogs share a pad, we must make them distinct. In 1 move, a frog jumps by the largest power of 2 dividing its current pad (x -> x + p), and we want the minimum total moves.
+// approach => We need to repeatedly move duplicate frogs to their next valid lily pad, so using a map/set is ideal because it supports dynamic insertions in sorted order. The update function takes O(32) time to find the lowest set bit and compute the next pad. Processing all keys in sorted order takes O(n * 32 * log n) overall.
+// main observation => Every number under this jump rule eventually converges to a power of 2 (e.g., 13 -> 14 -> 16, 10 -> 12 -> 16). Once a power of 2 is reached, all future jumps just double the pad, so if c frogs gather on a power of 2, they automatically spread out over distinct powers of 2, costing c*(c-1)/2 moves without any overflow issues.
+
+#include <bits/stdc++.h>
+using namespace std;
+using ll=long long;
+ll update(int key){
+    for(int i=0;i<32;i++){
+        if((1LL<<i) & key){return (1LL<<i)+key;}
+    }
+    return 2*key;
+}
+int main() {
+    int t;
+    cin>>t;
+    while(t--){
+        int n;
+        cin>>n;
+        ll res=0;
+        map<int,ll>mp;
+        for(int i=0;i<n;i++){
+            int x;
+            cin>>x;
+            mp[x]++;
+        }
+        for(auto &[key,val]:mp){
+            if(val>1){
+                if((key & (key-1))==0){ // ya fir iss condition ko aise bhi bol sakte hai ki max number is 2^31 so to be on the upper bound 2^35 sai fir sare nummber same he 2 ki power mai count honge, so instead we can also check  for if(key== 1<<31) or so ...
+                    res += val*(val-1)/2;
+                } else {
+                    res += val-1;
+                    mp[update(key)] += val-1;
+                }
+            }
+        }
+        cout<<res<<endl;
+    }
+    return 0;
+}
